@@ -1,0 +1,122 @@
+# BC Buildings Map
+
+A static web map of BitCraft Online claims, showing the number of passive
+crafting facilities per claim and the refining capacity before/after input.
+
+The map uses [Hex Map](https://maps.trinit.is) by trinit.is. Claim and building
+data comes from [BitJita](https://bitjita.com). Representative refining recipes
+come from [Brico's Toolbox](https://brico.app).
+
+Not affiliated with Clockwork Labs.
+
+## What is counted
+
+Passive crafting facilities only:
+
+- Smelter
+- Kiln
+- Loom
+- Tanning Tub
+- Oven
+- Cask
+
+Grinder is excluded because the current data has no passive recipes for it.
+Walls, ornaments, storage, trade buildings and other structures are not counted.
+
+A facility of tier T can process an input item of tier T or lower. The map
+filters facilities with `facility tier >= selected input tier`.
+
+Capacity is calculated from each station's concurrent craft capacity:
+
+```
+input  = eligible concurrent crafts x primary input quantity
+output = eligible concurrent crafts x output quantity
+```
+
+`concurrent_crafts_per_player` is the per-station capacity used for the map.
+The internal `refining_slots` buffer is not used. Only the primary refined item
+is counted in `input`; tannin, wood logs, construction packs, binding ash and
+other reagents are excluded. The full recipe is still shown in the recipe
+tooltip.
+
+The capacity rows for different input tiers are independent maximums. The
+station slots are shared between tiers, so rows must not be added together.
+The detail panel shows the selected facility type's table; the facility
+breakdown is shown below it. The facility type, input tier and region
+selections are stored in `localStorage`.
+
+## Development
+
+Requirements: [mise](https://mise.jdx.dev/) and Node 26 / pnpm 12.
+
+```sh
+mise install
+mise run install
+mise run dev
+```
+
+Build and test:
+
+```sh
+mise run typecheck
+mise run test
+mise run build
+```
+
+## Data updates
+
+Claims and facilities are fetched manually:
+
+```sh
+mise run data
+```
+
+This calls the BitJita API for every claim with coordinates. It takes about
+4-6 minutes and writes `src/data/claims.json`. The API is rate-limited to 250
+requests per minute; the script stays below that. If any claim fails to fetch,
+the script exits with an error and leaves the existing snapshot untouched.
+Commit the updated snapshot and push to deploy.
+
+`src/data/recipes.json` contains one representative recipe per facility type
+and tier. It was generated from Brico's Toolbox data version `2026-11-18`.
+The representative recipe is the main refined product for each type:
+
+- Smelter: molten metal / nugget
+- Kiln: brick
+- Loom: cloth
+- Tanning Tub: tanned pelt
+- Oven: bread
+- Cask: sauce
+
+If the game changes recipes, regenerate this file from the same Brico data
+categories. `scripts/enrich-recipes.ts` adds `primaryInputTotal` and
+`primaryInputName` from the full recipe inputs; the capacity table uses the
+primary input only. It fails when a primary input name is not matched. The UI
+shows the selected recipe name and full recipe in the tooltip, so the
+assumption is visible.
+
+## Capacity model notes
+
+- Oven and Cask currently have only tier 1 recipes. Higher-tier stations still
+  accept tier 1 recipes, which are included in the T1 row.
+- Cask uses the basic 1 -> 1 macerate recipe, not the large 5 -> 50 bulk recipe.
+- Ancient world stations use the API function level, so they are T2. There is no
+  special tier override.
+- `recipes.json` keeps the full `inputs` for display and adds
+  `primaryInputTotal` / `primaryInputName` for the capacity calculation.
+- Claims without coordinates or without any of the six facility types are not
+  written to the snapshot.
+- The map is rendered from an external iframe SDK. If maps.trinit.is is
+  unavailable, the data panels still load but the map cannot.
+
+## Deployment
+
+Enable GitHub Pages for the repository with "GitHub Actions" as the source.
+Pushing to `main` builds and deploys to GitHub Pages via the `Deploy` workflow.
+The Astro base path is `/BC_Buildings_Map`.
+
+## License
+
+Mozilla Public License 2.0. See [LICENSE](./LICENSE).
+
+Game names and data belong to Clockwork Labs.

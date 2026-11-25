@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f14" />
+    <link rel="icon" type="image/svg+xml" href={`${base.replace(/\/$/, '')}/favicon.svg`} />
+    <title>ライセンス | BC Buildings Map</title>
+  </head>
+  <body class="app-body">
+    <main class="licenses-page">
+      <a class="back-link" href={`${base.replace(/\/$/, '')}/`}>← 地図に戻る</a>
+      <h1>ライセンス</h1>
+      <p class="muted">
+        BC Buildings Map は BitCraft Online のコミュニティツールです。
+        Clockwork Labs とは提携していません。
+      </p>
+
+      <h2>このサイト</h2>
+      <p>
+        ソースコードは
+        <a href="https://github.com/hu-ja-ja/BC_Buildings_Map" target="_blank" rel="noreferrer">
+          hu-ja-ja/BC_Buildings_Map
+        </a>
+        で公開されています。ライセンスは
+        <a
+          href="https://github.com/hu-ja-ja/BC_Buildings_Map/blob/main/LICENSE"
+          target="_blank"
+          rel="noreferrer"
+        >Mozilla Public License 2.0</a>
+        です。
+      </p>
+
+      <h2>使用ライブラリ</h2>
+      <ul>
+        <li><a href="https://astro.build/" target="_blank" rel="noreferrer">Astro</a> - MIT License</li>
+        <li><a href="https://www.solidjs.com/" target="_blank" rel="noreferrer">SolidJS</a> - MIT License</li>
+        <li><a href="https://lucide.dev/" target="_blank" rel="noreferrer">Lucide</a> - ISC License</li>
+        <li><a href="https://www.typescriptlang.org/" target="_blank" rel="noreferrer">TypeScript</a> - Apache License 2.0</li>
+      </ul>
+
+      <h2>外部サービス・データ</h2>
+      <ul>
+        <li>
+          <a href="https://maps.trinit.is" target="_blank" rel="noreferrer">Hex Map (trinit.is)</a>
+          - 地図表示。埋め込みSDKを読み込みます。利用条件は提供元に従います。
+        </li>
+        <li>
+          <a href="https://bitjita.com" target="_blank" rel="noreferrer">BitJita</a>
+          - クレームと建築データ。コミュニティAPI。
+        </li>
+        <li>
+          <a href="https://brico.app" target="_blank" rel="noreferrer">Brico's Toolbox</a>
+          - 精製レシピの参照データ。ファンメイドのデータベース。
+        </li>
+      </ul>
+
+      <p class="muted">
+        ゲーム内の名称・画像・データの権利は Clockwork Labs に帰属します。
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1010 @@
+{
+  "source": "brico.app",
+  "dataVersion": "2026-11-18",
+  "types": {
+    "Smelter": {
+      "1": {
+        "name": "Smelt Molten Ferralith",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Ferralith Ore Concentrate",
+            "qty": 1
+          },
+          {
+            "name": "Rough Construction Materials Pack",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Ferralith",
+            "qty": 1
+          }
+        ],
+        "recipeId": 105000,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Ferralith Ore Concentrate"
+      },
+      "2": {
+        "name": "Smelt Argent Nugget",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Argent Ore Concentrate",
+            "qty": 1
+          },
+          {
+            "name": "Simple Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Argent Nugget",
+            "qty": 1
+          }
+        ],
+        "recipeId": 105005,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Argent Ore Concentrate"
+      },
+      "3": {
+        "name": "Smelt Molten Emarium",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Emarium Ore Concentrate",
+            "qty": 2
+          },
+          {
+            "name": "Sturdy Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Emarium",
+            "qty": 1
+          }
+        ],
+        "recipeId": 305000,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Emarium Ore Concentrate"
+      },
+      "4": {
+        "name": "Smelt Molten Elenvar",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Elenvar Ore Concentrate",
+            "qty": 2
+          },
+          {
+            "name": "Fine Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Elenvar",
+            "qty": 1
+          }
+        ],
+        "recipeId": 405000,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Elenvar Ore Concentrate"
+      },
+      "5": {
+        "name": "Smelt Auric Nugget",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Auric Ore Concentrate",
+            "qty": 1
+          },
+          {
+            "name": "Exquisite Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Auric Nugget",
+            "qty": 1
+          }
+        ],
+        "recipeId": 2124467538,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Auric Ore Concentrate"
+      },
+      "6": {
+        "name": "Smelt Molten Rathium",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Rathium Ore Concentrate",
+            "qty": 3
+          },
+          {
+            "name": "Peerless Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Rathium",
+            "qty": 1
+          }
+        ],
+        "recipeId": 605000,
+        "primaryInputTotal": 3,
+        "primaryInputName": "Rathium Ore Concentrate"
+      },
+      "7": {
+        "name": "Smelt Molten Aurumite",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Aurumite Ore Concentrate",
+            "qty": 4
+          },
+          {
+            "name": "Ornate Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Aurumite",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1444881035,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Aurumite Ore Concentrate"
+      },
+      "8": {
+        "name": "Smelt Molten Celestium",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Celestium Ore Concentrate",
+            "qty": 4
+          },
+          {
+            "name": "Pristine Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Celestium",
+            "qty": 1
+          }
+        ],
+        "recipeId": 629464130,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Celestium Ore Concentrate"
+      },
+      "9": {
+        "name": "Smelt Molten Umbracite",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Umbracite Ore Concentrate",
+            "qty": 5
+          },
+          {
+            "name": "Magnificent Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Umbracite",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1693984769,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Umbracite Ore Concentrate"
+      },
+      "10": {
+        "name": "Smelt Molten Astralite",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Astralite Ore Concentrate",
+            "qty": 5
+          },
+          {
+            "name": "Flawless Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Molten Astralite",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1234078979,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Astralite Ore Concentrate"
+      }
+    },
+    "Kiln": {
+      "1": {
+        "name": "Bake Rough Brick",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Rough Brick",
+            "qty": 1
+          },
+          {
+            "name": "Rough Construction Materials Pack",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Rough Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 103001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Rough Brick"
+      },
+      "2": {
+        "name": "Bake Simple Brick",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Simple Brick",
+            "qty": 1
+          },
+          {
+            "name": "Simple Wood Log",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Simple Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 203001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Simple Brick"
+      },
+      "3": {
+        "name": "Bake Sturdy Brick",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Sturdy Brick",
+            "qty": 1
+          },
+          {
+            "name": "Sturdy Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Sturdy Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 303001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Sturdy Brick"
+      },
+      "4": {
+        "name": "Bake Fine Brick",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Fine Brick",
+            "qty": 1
+          },
+          {
+            "name": "Fine Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Fine Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 403001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Fine Brick"
+      },
+      "5": {
+        "name": "Bake Exquisite Brick",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Exquisite Brick",
+            "qty": 1
+          },
+          {
+            "name": "Exquisite Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Exquisite Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 503001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Exquisite Brick"
+      },
+      "6": {
+        "name": "Bake Peerless Brick",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Peerless Brick",
+            "qty": 1
+          },
+          {
+            "name": "Peerless Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 3
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Peerless Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 603001,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Peerless Brick"
+      },
+      "7": {
+        "name": "Bake Ornate Brick",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Ornate Brick",
+            "qty": 1
+          },
+          {
+            "name": "Ornate Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 3
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Ornate Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 963338344,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Ornate Brick"
+      },
+      "8": {
+        "name": "Bake Pristine Brick",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Pristine Brick",
+            "qty": 1
+          },
+          {
+            "name": "Pristine Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 4
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Pristine Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 56185587,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Pristine Brick"
+      },
+      "9": {
+        "name": "Bake Magnificent Brick",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Magnificent Brick",
+            "qty": 1
+          },
+          {
+            "name": "Magnificent Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 4
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Magnificent Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1221635117,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Magnificent Brick"
+      },
+      "10": {
+        "name": "Bake Flawless Brick",
+        "inputTotal": 7,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Unfired Flawless Brick",
+            "qty": 1
+          },
+          {
+            "name": "Flawless Wood Log",
+            "qty": 1
+          },
+          {
+            "name": "Brickworking Binding Ash",
+            "qty": 5
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Flawless Brick",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1525617028,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Unfired Flawless Brick"
+      }
+    },
+    "Loom": {
+      "1": {
+        "name": "Weave Rough Cloth Strip",
+        "inputTotal": 1,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Rough Spool Of Thread",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Rough Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 109000,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Rough Spool Of Thread"
+      },
+      "2": {
+        "name": "Weave Simple Cloth Strip",
+        "inputTotal": 1,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Simple Spool Of Thread",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Simple Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1376564210,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Simple Spool Of Thread"
+      },
+      "3": {
+        "name": "Weave Sturdy Cloth Strip",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Sturdy Spool Of Thread",
+            "qty": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Sturdy Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1801327855,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Sturdy Spool Of Thread"
+      },
+      "4": {
+        "name": "Weave Fine Cloth Strip",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Fine Spool Of Thread",
+            "qty": 2
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Fine Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1185486224,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Fine Spool Of Thread"
+      },
+      "5": {
+        "name": "Weave Exquisite Cloth Strip",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Exquisite Spool Of Thread",
+            "qty": 3
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Exquisite Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1285503944,
+        "primaryInputTotal": 3,
+        "primaryInputName": "Exquisite Spool Of Thread"
+      },
+      "6": {
+        "name": "Weave Peerless Cloth Strip",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Peerless Spool Of Thread",
+            "qty": 3
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Peerless Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 2075880051,
+        "primaryInputTotal": 3,
+        "primaryInputName": "Peerless Spool Of Thread"
+      },
+      "7": {
+        "name": "Weave Ornate Cloth Strip",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Ornate Spool Of Thread",
+            "qty": 4
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Ornate Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1221963108,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Ornate Spool Of Thread"
+      },
+      "8": {
+        "name": "Weave Pristine Cloth Strip",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Pristine Spool Of Thread",
+            "qty": 4
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Pristine Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1802388983,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Pristine Spool Of Thread"
+      },
+      "9": {
+        "name": "Weave Magnificent Cloth Strip",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Magnificent Spool Of Thread",
+            "qty": 5
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Magnificent Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1046545224,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Magnificent Spool Of Thread"
+      },
+      "10": {
+        "name": "Weave Flawless Cloth Strip",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Flawless Spool Of Thread",
+            "qty": 5
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Flawless Cloth Strip",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1803965626,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Flawless Spool Of Thread"
+      }
+    },
+    "Tanning Tub": {
+      "1": {
+        "name": "Tan Rough Tanned Pelt",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Rough Cleaned Pelt",
+            "qty": 1
+          },
+          {
+            "name": "Basic Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Rough Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 107011,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Rough Cleaned Pelt"
+      },
+      "2": {
+        "name": "Tan Simple Tanned Pelt",
+        "inputTotal": 2,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Simple Cleaned Pelt",
+            "qty": 1
+          },
+          {
+            "name": "Simple Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Simple Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1068965515,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Simple Cleaned Pelt"
+      },
+      "3": {
+        "name": "Tan Sturdy Tanned Pelt Output",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Sturdy Cleaned Pelt",
+            "qty": 2
+          },
+          {
+            "name": "Infused Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Sturdy Tanned Pelt Output",
+            "qty": 1
+          }
+        ],
+        "recipeId": 982803753,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Sturdy Cleaned Pelt"
+      },
+      "4": {
+        "name": "Tan Fine Tanned Pelt",
+        "inputTotal": 3,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Fine Cleaned Pelt",
+            "qty": 2
+          },
+          {
+            "name": "Fine Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Fine Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1725687319,
+        "primaryInputTotal": 2,
+        "primaryInputName": "Fine Cleaned Pelt"
+      },
+      "5": {
+        "name": "Tan Exquisite Tanned Pelt",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Exquisite Cleaned Pelt",
+            "qty": 3
+          },
+          {
+            "name": "Exquisite Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Exquisite Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1282160349,
+        "primaryInputTotal": 3,
+        "primaryInputName": "Exquisite Cleaned Pelt"
+      },
+      "6": {
+        "name": "Tan Peerless Tanned Pelt",
+        "inputTotal": 4,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Peerless Cleaned Pelt",
+            "qty": 3
+          },
+          {
+            "name": "Peerless Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Peerless Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1260921480,
+        "primaryInputTotal": 3,
+        "primaryInputName": "Peerless Cleaned Pelt"
+      },
+      "7": {
+        "name": "Tan Ornate Tanned Pelt",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Ornate Cleaned Pelt",
+            "qty": 4
+          },
+          {
+            "name": "Ornate Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Ornate Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1333287598,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Ornate Cleaned Pelt"
+      },
+      "8": {
+        "name": "Tan Pristine Tanned Pelt",
+        "inputTotal": 5,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Pristine Cleaned Pelt",
+            "qty": 4
+          },
+          {
+            "name": "Pristine Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Pristine Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 514002126,
+        "primaryInputTotal": 4,
+        "primaryInputName": "Pristine Cleaned Pelt"
+      },
+      "9": {
+        "name": "Tan Magnificent Tanned Pelt",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Magnificent Cleaned Pelt",
+            "qty": 5
+          },
+          {
+            "name": "Magnificent Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Magnificent Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 452573508,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Magnificent Cleaned Pelt"
+      },
+      "10": {
+        "name": "Tan Flawless Tanned Pelt",
+        "inputTotal": 6,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Flawless Cleaned Pelt",
+            "qty": 5
+          },
+          {
+            "name": "Flawless Tannin",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Flawless Tanned Pelt",
+            "qty": 1
+          }
+        ],
+        "recipeId": 1135563941,
+        "primaryInputTotal": 5,
+        "primaryInputName": "Flawless Cleaned Pelt"
+      }
+    },
+    "Oven": {
+      "1": {
+        "name": "Bake Plain Bread",
+        "inputTotal": 1,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Basic Embergrain Dough",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Plain Bread",
+            "qty": 1
+          }
+        ],
+        "recipeId": 112011,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Basic Embergrain Dough"
+      }
+    },
+    "Cask": {
+      "1": {
+        "name": "Macerate Aidunno Sauce",
+        "inputTotal": 1,
+        "outputTotal": 1,
+        "inputs": [
+          {
+            "name": "Aidunno",
+            "qty": 1
+          }
+        ],
+        "outputs": [
+          {
+            "name": "Aidunno Sauce",
+            "qty": 1
+          }
+        ],
+        "recipeId": 902308135,
+        "primaryInputTotal": 1,
+        "primaryInputName": "Aidunno"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+[tools]
+node = "26"
+pnpm = "12"
+
+[tasks.install]
+description = "Install dependencies"
+run = "pnpm install"
+
+[tasks.dev]
+description = "Start the Astro dev server"
+run = "pnpm dev"
+
+[tasks.build]
+description = "Build the static site"
+run = "pnpm build"
+
+[tasks.typecheck]
+description = "Type-check TypeScript"
+run = "pnpm typecheck"
+
+[tasks.test]
+description = "Run the capacity unit tests"
+run = "pnpm test"
+
+[tasks.data]
+description = "Refresh claim and facility data from BitJita (about 5 minutes)"
+run = "pnpm data"
