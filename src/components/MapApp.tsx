@@ -729,7 +729,9 @@ export default function MapApp(props: MapAppProps) {
             >
               <option value="all">全リージョン</option>
               <For each={regions()}>
-                {(region) => <option value={region.id}>{region.name}</option>}
+                {(region) => (
+                  <option value={region.id}>R{region.id} {region.name}</option>
+                )}
               </For>
             </select>
           </div>
@@ -885,8 +887,8 @@ export default function MapApp(props: MapAppProps) {
                         <th>原料のティア</th>
                         <th>対象</th>
                         <th>枠</th>
-                        <th>投入前</th>
-                        <th>精製後</th>
+                        <th class="key-col">投入前</th>
+                        <th class="key-col">精製後</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -906,8 +908,8 @@ export default function MapApp(props: MapAppProps) {
                             </td>
                             <td>{row.count}台</td>
                             <td>{formatNumber(row.slots)}</td>
-                            <td>{formatNumber(row.input)}</td>
-                            <td>{formatNumber(row.output)}</td>
+                            <td class="key-col">{formatNumber(row.input)}</td>
+                            <td class="key-col">{formatNumber(row.output)}</td>
                           </tr>
                         )}
                       </For>

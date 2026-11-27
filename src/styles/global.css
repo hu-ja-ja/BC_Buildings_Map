@@ -558,20 +558,26 @@ h1 {
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
-  text-align: right;
+  text-align: center;
   white-space: nowrap;
-}
-
-.capacity-table th:first-child,
-.capacity-table td:first-child {
-  text-align: left;
 }
 
 .capacity-table td {
   padding: 7px 4px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  text-align: right;
+  text-align: center;
   vertical-align: top;
+}
+
+/* Material lists keep name left and quantity right for readability. */
+.capacity-table.material-table th,
+.capacity-table.material-table td {
+  text-align: right;
+}
+
+.capacity-table th:first-child,
+.capacity-table td:first-child {
+  text-align: left;
 }
 
 .capacity-table tr.selected td {
@@ -584,6 +590,25 @@ h1 {
 
 .capacity-table tr.selected td:last-child {
   border-radius: 0 6px 6px 0;
+}
+
+/* Significantly carries the recipe's input/output, so keep it tinted. */
+.capacity-table th.key-col,
+.capacity-table td.key-col {
+  background: rgba(240, 192, 80, 0.07);
+}
+
+.capacity-table th.key-col {
+  color: var(--accent);
+}
+
+.capacity-table td.key-col {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.capacity-table tr.selected td.key-col {
+  background: rgba(240, 192, 80, 0.15);
 }
 
 .tier-cell {
