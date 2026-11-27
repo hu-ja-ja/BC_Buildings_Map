@@ -198,10 +198,14 @@ function truncate(value: string, max = 28): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value;
 }
 
-function recipeDetail(recipe: Recipe): string {
+function recipeMaterials(recipe: Recipe): string {
   const inputs = recipe.inputs.map((item) => `${item.qty}x ${item.name}`).join(' + ');
   const outputs = recipe.outputs.map((item) => `${item.qty}x ${item.name}`).join(' + ');
-  return `${recipe.name}\n${inputs} → ${outputs}`;
+  return `${inputs} → ${outputs}`;
+}
+
+function recipeDetail(recipe: Recipe): string {
+  return `${recipe.name}\n${recipeMaterials(recipe)}`;
 }
 
 function formatDate(value: string): string {
@@ -226,6 +230,8 @@ function tierHighlight(tier: number): Record<string, string> {
 export default function MapApp(props: MapAppProps) {
   let mapElement!: HTMLDivElement;
   let overlayElement!: HTMLDivElement;
+  let detailPanel!: HTMLElement;
+  let aggregatePanel!: HTMLElement;
   let dragOrigin: { x: number; y: number } | null = null;
   let dragPointerId: number | null = null;
   let dragView: Promise<HexMapView> | null = null;
@@ -346,8 +352,8 @@ export default function MapApp(props: MapAppProps) {
     const type = selectedType();
     const tier = selectedTier();
     const selected = multiSelect() ? selectedIds() : null;
+    const label = facilityLabel(type);
     for (const summary of visibleClaims()) {
-      const label = facilityLabel(type);
       const capacityText =
         type !== 'all'
           ? summary.hasRecipe
@@ -555,6 +561,16 @@ export default function MapApp(props: MapAppProps) {
   createEffect(() => {
     const type = selectedType();
     if (type !== 'all') setActiveTab(type);
+  });
+
+  createEffect(() => {
+    if (!selectedClaim()) return;
+    queueMicrotask(() => detailPanel?.focus({ preventScroll: true }));
+  });
+
+  createEffect(() => {
+    if (!multiPanelVisible()) return;
+    queueMicrotask(() => aggregatePanel?.focus({ preventScroll: true }));
   });
 
   createEffect(() => {
@@ -827,7 +843,12 @@ export default function MapApp(props: MapAppProps) {
 
       <Show when={selectedClaim()} keyed>
         {(claim) => (
-          <aside class="detail-panel panel">
+          <aside
+            class="detail-panel panel"
+            ref={detailPanel}
+            tabindex="-1"
+            aria-label="クレーム詳細"
+          >
               <div class="detail-header">
                 <div>
                   <div class="eyebrow">
@@ -902,9 +923,17 @@ export default function MapApp(props: MapAppProps) {
                               >
                                 T{row.tier}
                               </span>
-                              <span class="recipe-name" title={recipeDetail(row.recipe)}>
-                                {row.recipe.name}
-                              </span>
+                              <details class="recipe-details">
+                                <summary
+                                  class="recipe-name"
+                                  title={recipeDetail(row.recipe)}
+                                >
+                                  {row.recipe.name}
+                                </summary>
+                                <span class="recipe-materials">
+                                  {recipeMaterials(row.recipe)}
+                                </span>
+                              </details>
                             </td>
                             <td>{row.count}台</td>
                             <td>{formatNumber(row.slots)}</td>
@@ -969,7 +998,12 @@ export default function MapApp(props: MapAppProps) {
       </Show>
 
       <Show when={multiPanelVisible()}>
-        <aside class="detail-panel panel aggregate-panel">
+        <aside
+          class="detail-panel panel aggregate-panel"
+          ref={aggregatePanel}
+          tabindex="-1"
+          aria-label="複数都市の合計"
+        >
           <div class="detail-header">
             <div>
               <div class="eyebrow">{selectedType()}</div>

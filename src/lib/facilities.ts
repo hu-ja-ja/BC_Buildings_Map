@@ -124,17 +124,15 @@ export function tierTextColorCss(tier: number): string {
   return TIER_TEXT_OVERRIDES[tier] ?? tierColorCss(tier);
 }
 
+const numberFormat = new Intl.NumberFormat('ja-JP');
+
 export function formatNumber(value: number): string {
-  return new Intl.NumberFormat('ja-JP').format(value);
+  return numberFormat.format(value);
 }
 
 export function facilityLabel(type: FacilitySelection): string {
   if (type === 'all') return '全設備';
   return FACILITY_LABELS[type].en;
-}
-
-export function facilityJapaneseLabel(type: FacilityType): string {
-  return FACILITY_LABELS[type].ja;
 }
 
 export function facilityTiers(claim: Claim, type: FacilityType): Array<[number, FacilityTierData]> {

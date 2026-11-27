@@ -34,3 +34,21 @@ test('every shipped recipe has a positive primary input and output', () => {
     }
   }
 });
+
+test('recipe totals match their material lists', () => {
+  for (const type of FACILITY_TYPES) {
+    for (const [tier, recipe] of Object.entries(recipes.types[type] ?? {})) {
+      const label = `${type} T${tier} (${recipe.name})`;
+      const primaryNames = new Set(recipe.primaryInputName.split(', '));
+      const primaryTotal = recipe.inputs
+        .filter((item) => primaryNames.has(item.name))
+        .reduce((sum, item) => sum + item.qty, 0);
+      const inputTotal = recipe.inputs.reduce((sum, item) => sum + item.qty, 0);
+      const outputTotal = recipe.outputs.reduce((sum, item) => sum + item.qty, 0);
+
+      assert.equal(recipe.primaryInputTotal, primaryTotal, `${label}: primaryInputTotal`);
+      assert.equal(recipe.inputTotal, inputTotal, `${label}: inputTotal`);
+      assert.equal(recipe.outputTotal, outputTotal, `${label}: outputTotal`);
+    }
+  }
+});

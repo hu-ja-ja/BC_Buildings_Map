@@ -1,11 +1,7 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import {
-  FACILITY_TYPES,
-  type Claim,
-  type ClaimFacilities,
-  type FacilityType,
-} from '../src/lib/facilities';
+import { extractFacilities, type Building } from '../src/lib/buildings';
+import { type Claim } from '../src/lib/facilities';
 
 const API_BASE = 'https://bitjita.com';
 const USER_AGENT =
@@ -24,16 +20,6 @@ interface BitjitaClaim {
   tier: number;
   locationX: number | null;
   locationZ: number | null;
-}
-
-interface BitjitaBuildingFunction {
-  level: number;
-  concurrent_crafts_per_player: number;
-}
-
-interface BitjitaBuilding {
-  buildingTypeName: string | null;
-  functions: BitjitaBuildingFunction[] | null;
 }
 
 class RateLimiter {
@@ -56,6 +42,21 @@ const limiter = new RateLimiter();
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Compares snapshots without depending on object key order.
+function stableStringify(value: unknown): string {
+  if (Array.isArray(value)) {
+    return `[${value.map(stableStringify).join(',')}]`;
+  }
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${stableStringify(record[key])}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
 }
 
 async function fetchJson<T>(path: string): Promise<T> {
@@ -91,10 +92,6 @@ async function fetchJson<T>(path: string): Promise<T> {
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
 
-function isFacilityType(value: string): value is FacilityType {
-  return (FACILITY_TYPES as readonly string[]).includes(value);
-}
-
 async function fetchClaims(): Promise<BitjitaClaim[]> {
   const claims: BitjitaClaim[] = [];
   let total = Number.POSITIVE_INFINITY;
@@ -109,26 +106,12 @@ async function fetchClaims(): Promise<BitjitaClaim[]> {
     if (claims.length >= total) break;
   }
   const unique = new Map(claims.map((claim) => [claim.entityId, claim]));
-  return [...unique.values()];
-}
-
-function extractFacilities(buildings: BitjitaBuilding[]): ClaimFacilities {
-  const facilities: ClaimFacilities = {};
-  for (const building of buildings) {
-    const type = building.buildingTypeName;
-    if (!type || !isFacilityType(type)) continue;
-    const fn = (building.functions ?? [])
-      .filter((f) => f.concurrent_crafts_per_player > 0)
-      .sort((a, b) => b.concurrent_crafts_per_player - a.concurrent_crafts_per_player)[0];
-    if (!fn) continue;
-    const tier = fn.level;
-    if (!Number.isInteger(tier) || tier < 1 || tier > 10) continue;
-    const perType = (facilities[type] ??= {});
-    const perTier = (perType[String(tier)] ??= { count: 0, slots: 0 });
-    perTier.count += 1;
-    perTier.slots += fn.concurrent_crafts_per_player;
+  if (Number.isFinite(total) && unique.size < total) {
+    throw new Error(
+      `BitJita reported ${total} claims but only ${unique.size} unique claims were fetched`,
+    );
   }
-  return facilities;
+  return [...unique.values()];
 }
 
 async function main(): Promise<void> {
@@ -160,7 +143,7 @@ async function main(): Promise<void> {
         continue;
       }
       try {
-        const buildings = await fetchJson<BitjitaBuilding[]>(
+        const buildings = await fetchJson<Building[]>(
           `/api/claims/${claim.entityId}/buildings`,
         );
         const facilities = extractFacilities(buildings);
@@ -210,17 +193,35 @@ async function main(): Promise<void> {
       a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
   );
 
+  const stats = {
+    totalClaims: claims.length,
+    claimsWithFacilities: results.length,
+    totalFacilities,
+    skippedNoLocation,
+    skippedNoFacilities,
+  };
+
+  try {
+    const previous = JSON.parse(await readFile(OUT_PATH, 'utf8')) as {
+      claims?: unknown;
+      stats?: unknown;
+    };
+    if (
+      stableStringify(previous.claims) === stableStringify(results) &&
+      stableStringify(previous.stats) === stableStringify(stats)
+    ) {
+      console.log('No claim changes; src/data/claims.json was left as is');
+      return;
+    }
+  } catch {
+    // First run or an unreadable snapshot; write a new one.
+  }
+
   const output = {
     source: 'BitJita',
     api: API_BASE,
     generatedAt: new Date().toISOString(),
-    stats: {
-      totalClaims: claims.length,
-      claimsWithFacilities: results.length,
-      totalFacilities,
-      skippedNoLocation,
-      skippedNoFacilities,
-    },
+    stats,
     claims: results,
   };
 

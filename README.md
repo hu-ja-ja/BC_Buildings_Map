@@ -36,8 +36,8 @@ output = eligible concurrent crafts x output quantity
 `concurrent_crafts_per_player` is the per-station capacity used for the map.
 The internal `refining_slots` buffer is not used. Only the primary refined item
 is counted in `input`; tannin, wood logs, construction packs, binding ash and
-other reagents are excluded. The full recipe is still shown in the recipe
-tooltip.
+other reagents are excluded. The full recipe is shown in the recipe tooltip,
+and tapping the recipe name expands it on touch devices.
 
 The capacity rows for different input tiers are independent maximums. The
 station slots are shared between tiers, so rows must not be added together.
@@ -80,10 +80,11 @@ If any claim fails to fetch, the workflow exits with an error without
 committing, so the existing snapshot stays in place.
 
 When the data changed, the workflow commits `src/data/claims.json` and pushes
-it; the push triggers the `Deploy` workflow. The push uses the
-`DATA_UPDATE_TOKEN` secret, a fine-grained PAT with `Contents: Read and write`
-access to this repository. Without that secret the workflow cannot push the
-update, and the deployed site stays unchanged.
+it; the push triggers the `Deploy` workflow. If the claims and stats are
+unchanged, the script leaves the file (and its timestamp) as is, so there is no
+commit. The push uses the `DATA_UPDATE_TOKEN` secret, a fine-grained PAT with
+`Contents: Read and write` access to this repository. Without that secret the
+workflow cannot push the update, and the deployed site stays unchanged.
 
 Manual refresh (about 230 requests per minute, 4-6 minutes):
 
@@ -109,8 +110,8 @@ If the game changes recipes, regenerate this file from the same Brico data
 categories. `scripts/enrich-recipes.ts` adds `primaryInputTotal` and
 `primaryInputName` from the full recipe inputs; the capacity table uses the
 primary input only. It fails when a primary input name is not matched. The UI
-shows the selected recipe name and full recipe in the tooltip, so the
-assumption is visible.
+shows the selected recipe name and full recipe in the tooltip (tap to expand on
+touch devices), so the assumption is visible.
 
 ## Capacity model notes
 
@@ -121,9 +122,9 @@ assumption is visible.
   special tier override.
 - `recipes.json` keeps the full `inputs` for display and adds
   `primaryInputTotal` / `primaryInputName` for the capacity calculation.
-- Map markers follow Brico's dark-theme `--bc-tier-color-1..10`; panel text,
-  chips and legend labels follow the light-theme values. T9 text is lifted
-  slightly for contrast on the dark panel.
+- Map markers follow Brico's dark-theme `--bc-tier-color-1..10` and are colored
+  by the claim's highest eligible facility tier. Panel text and chips follow the
+  light-theme values. T9 text is lifted slightly for contrast on the dark panel.
 - Claims without coordinates or without any of the six facility types are not
   written to the snapshot.
 - The map is rendered from an external iframe SDK. If maps.trinit.is is

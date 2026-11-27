@@ -19,7 +19,7 @@ description = "Type-check TypeScript"
 run = "pnpm typecheck"
 
 [tasks.test]
-description = "Run the capacity unit tests"
+description = "Run the unit tests"
 run = "pnpm test"
 
 [tasks.data]
