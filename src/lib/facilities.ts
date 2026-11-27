@@ -70,15 +70,58 @@ export const FACILITY_LABELS: Record<
   Cask: { en: 'Cask', ja: '樽' },
 };
 
-// T1 gray -> T10 gold. Bright enough for the dark satellite map.
+// Brico's Toolbox "BitCraft Tier Colors" (light theme): UI text and chips.
+// https://github.com/BitCraftToolBox/brico/blob/0b77f4d/frontend/src/app.css
 export const TIER_COLORS = [
-  0x8b95a5, 0x64b878, 0x45b8a8, 0x4b9be8, 0x6f7ce8, 0xa06fe8, 0xd76bc4, 0xe8894f,
-  0xe05c5c, 0xe8c34f,
+  0x868d98, 0xaf8162, 0x7d966a, 0x788cbe, 0xab7bb2, 0xcc6672, 0xd6ac43, 0x78baba,
+  0x4d505b, 0xa9bbc6,
 ] as const;
+
+// Brico's dark theme: marker fills on the dark map.
+export const MAP_TIER_COLORS = [
+  0x636a74, 0x875f45, 0x5c6f4d, 0x49619c, 0x814f87, 0x983a44, 0x947014, 0x538484,
+  0x464953, 0x97afbe,
+] as const;
+
+// Brico's T9 is a very dark gray (#4D505B), too dark for text on the panel.
+const TIER_TEXT_OVERRIDES: Partial<Record<number, string>> = {
+  9: '#94969D',
+};
 
 export function tierColor(tier: number): number {
   const i = Math.min(TIER_COLORS.length - 1, Math.max(0, tier - 1));
   return TIER_COLORS[i];
+}
+
+export function mapTierColor(tier: number): number {
+  const i = Math.min(MAP_TIER_COLORS.length - 1, Math.max(0, tier - 1));
+  return MAP_TIER_COLORS[i];
+}
+
+export function tierColorCss(tier: number): string {
+  return `#${tierColor(tier).toString(16).padStart(6, '0')}`;
+}
+
+function srgbChannel(value: number): number {
+  const channel = value / 255;
+  return channel <= 0.03928
+    ? channel / 12.92
+    : Math.pow((channel + 0.055) / 1.055, 2.4);
+}
+
+export function tierContrastColorCss(tier: number): string {
+  const color = tierColor(tier);
+  const luminance =
+    0.2126 * srgbChannel((color >> 16) & 0xff) +
+    0.7152 * srgbChannel((color >> 8) & 0xff) +
+    0.0722 * srgbChannel(color & 0xff);
+  const black = (luminance + 0.05) / 0.05;
+  const white = 1.05 / (luminance + 0.05);
+  return black >= white ? '#000000' : '#ffffff';
+}
+
+export function tierTextColorCss(tier: number): string {
+  return TIER_TEXT_OVERRIDES[tier] ?? tierColorCss(tier);
 }
 
 export function formatNumber(value: number): string {

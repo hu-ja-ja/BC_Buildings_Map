@@ -13,7 +13,6 @@ import recipesJson from '../data/recipes.json';
 import {
   FACILITY_LABELS,
   FACILITY_TYPES,
-  TIER_COLORS,
   type Claim,
   type ClaimsData,
   type FacilitySelection,
@@ -24,9 +23,13 @@ import {
   facilityTiers,
   facilityTotal,
   formatNumber,
-  tierColor,
+  mapTierColor,
+  tierColorCss,
+  tierContrastColorCss,
+  tierTextColorCss,
 } from '../lib/facilities';
 import {
+  aggregateCapacity,
   capacityRows,
   eligibleFacilities,
 } from '../lib/capacity';
@@ -43,6 +46,13 @@ interface MarkerSummary {
   input: number;
   output: number;
   hasRecipe: boolean;
+}
+
+interface DragBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
 }
 
 const claimsData = claimsJson as unknown as ClaimsData;
@@ -206,8 +216,19 @@ function formatDate(value: string): string {
   }
 }
 
+function tierHighlight(tier: number): Record<string, string> {
+  return {
+    background: tierColorCss(tier),
+    color: tierContrastColorCss(tier),
+  };
+}
+
 export default function MapApp(props: MapAppProps) {
   let mapElement!: HTMLDivElement;
+  let overlayElement!: HTMLDivElement;
+  let dragOrigin: { x: number; y: number } | null = null;
+  let dragPointerId: number | null = null;
+  let dragView: Promise<HexMapView> | null = null;
   let map: HexMapInstance | null = null;
   const markerClaims = new Map<string, Claim>();
 
@@ -219,6 +240,10 @@ export default function MapApp(props: MapAppProps) {
   const [selectedTier, setSelectedTier] = createSignal(savedFilters.tier);
   const [selectedClaim, setSelectedClaim] = createSignal<Claim | null>(null);
   const [activeTab, setActiveTab] = createSignal<FacilityType>('Smelter');
+  const [multiSelect, setMultiSelect] = createSignal(false);
+  const [selectedIds, setSelectedIds] = createSignal<Set<string>>(new Set());
+  const [rangeSelecting, setRangeSelecting] = createSignal(false);
+  const [dragBox, setDragBox] = createSignal<DragBox | null>(null);
   const [mapReady, setMapReady] = createSignal(false);
   const [mapError, setMapError] = createSignal<string | null>(null);
 
@@ -259,6 +284,43 @@ export default function MapApp(props: MapAppProps) {
     visibleClaims().reduce((sum, item) => sum + item.count, 0),
   );
 
+  const selectedClaimRows = createMemo(() => {
+    const type = selectedType();
+    if (type === 'all') return [];
+    const ids = selectedIds();
+    if (ids.size === 0) return [];
+    const tier = selectedTier();
+    const visible = new Set(visibleClaims().map((item) => item.claim.id));
+    return claims
+      .filter((claim) => ids.has(claim.id) && visible.has(claim.id))
+      .map((claim) => ({ claim, eligible: eligibleFacilities(claim, type, tier) }));
+  });
+
+  const aggregate = createMemo(() => {
+    const type = selectedType();
+    if (type === 'all') return null;
+    const rows = selectedClaimRows();
+    if (rows.length === 0) return null;
+    return aggregateCapacity(
+      rows.map((row) => row.claim),
+      type,
+      selectedTier(),
+      recipes,
+    );
+  });
+
+  const multiPanelVisible = createMemo(
+    () => multiSelect() && selectedClaimRows().length > 0,
+  );
+
+  const selectedFacilityCount = createMemo(() =>
+    selectedClaimRows().reduce((sum, row) => sum + row.eligible.count, 0),
+  );
+
+  const selectedSlotCount = createMemo(() =>
+    selectedClaimRows().reduce((sum, row) => sum + row.eligible.slots, 0),
+  );
+
   const facilityBreakdown = createMemo(() => {
     const claim = selectedClaim();
     if (!claim) return [];
@@ -283,6 +345,7 @@ export default function MapApp(props: MapAppProps) {
 
     const type = selectedType();
     const tier = selectedTier();
+    const selected = multiSelect() ? selectedIds() : null;
     for (const summary of visibleClaims()) {
       const label = facilityLabel(type);
       const capacityText =
@@ -301,8 +364,9 @@ export default function MapApp(props: MapAppProps) {
         y: summary.claim.y,
         shape: 'circle',
         text: countText,
-        color: tierColor(summary.maxTier),
+        color: mapTierColor(summary.maxTier),
         size: markerSize(summary.count),
+        glow: selected ? selected.has(summary.claim.id) : true,
         tooltip,
       });
       markerClaims.set(summary.claim.id, summary.claim);
@@ -320,13 +384,145 @@ export default function MapApp(props: MapAppProps) {
     setActiveTab(tab);
   }
 
+  function clearSelection(): void {
+    setSelectedIds(new Set<string>());
+  }
+
+  function exitMultiSelect(): void {
+    setMultiSelect(false);
+    cancelRangeSelection();
+    clearSelection();
+  }
+
+  function toggleMultiSelect(): void {
+    if (selectedType() === 'all') return;
+    if (multiSelect()) {
+      exitMultiSelect();
+      return;
+    }
+    setSelectedClaim(null);
+    setMultiSelect(true);
+  }
+
+  function toggleClaimSelection(id: string): void {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function cancelRangeSelection(): void {
+    dragOrigin = null;
+    dragPointerId = null;
+    dragView = null;
+    setDragBox(null);
+    setRangeSelecting(false);
+  }
+
+  function toggleRangeSelection(): void {
+    if (rangeSelecting()) {
+      cancelRangeSelection();
+      return;
+    }
+    setRangeSelecting(true);
+  }
+
+  function beginRangeDrag(event: PointerEvent): void {
+    if (!rangeSelecting() || event.button !== 0 || !map) return;
+    if (dragPointerId !== null) return;
+    const rect = overlayElement.getBoundingClientRect();
+    dragOrigin = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    dragPointerId = event.pointerId;
+    dragView = map.getView();
+    setDragBox({ left: dragOrigin.x, top: dragOrigin.y, width: 0, height: 0 });
+    overlayElement.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  }
+
+  function moveRangeDrag(event: PointerEvent): void {
+    if (!dragOrigin) return;
+    const rect = overlayElement.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    setDragBox({
+      left: Math.min(dragOrigin.x, x),
+      top: Math.min(dragOrigin.y, y),
+      width: Math.abs(x - dragOrigin.x),
+      height: Math.abs(y - dragOrigin.y),
+    });
+  }
+
+  async function endRangeDrag(event: PointerEvent): Promise<void> {
+    if (dragPointerId !== null && event.pointerId !== dragPointerId) return;
+    if (!dragOrigin || !map) {
+      cancelRangeSelection();
+      return;
+    }
+    const rect = overlayElement.getBoundingClientRect();
+    const box = dragBox();
+    const viewPromise = dragView ?? map.getView();
+    dragOrigin = null;
+    dragPointerId = null;
+    dragView = null;
+    setRangeSelecting(false);
+    setDragBox(null);
+    if (!box || box.width < 4 || box.height < 4) return;
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    try {
+      const view = await viewPromise;
+      const spanX = view.bounds.x2 - view.bounds.x1;
+      const spanY = view.bounds.y2 - view.bounds.y1;
+      if (
+        !Number.isFinite(spanX) ||
+        !Number.isFinite(spanY) ||
+        spanX <= 0 ||
+        spanY <= 0
+      ) {
+        return;
+      }
+      const x1 = view.bounds.x1 + (box.left / rect.width) * spanX;
+      const y1 = view.bounds.y1 + (box.top / rect.height) * spanY;
+      const x2 = x1 + (box.width / rect.width) * spanX;
+      const y2 = y1 + (box.height / rect.height) * spanY;
+      if (![x1, y1, x2, y2].every(Number.isFinite)) return;
+      const ids = new Set(
+        visibleClaims()
+          .filter(
+            ({ claim }) =>
+              claim.x >= x1 && claim.x <= x2 && claim.y >= y1 && claim.y <= y2,
+          )
+          .map(({ claim }) => claim.id),
+      );
+      setSelectedIds(ids);
+    } catch {
+      // The map may be destroyed while the view request is in flight.
+    }
+  }
+
   createEffect(() => {
     // Track filters so markers are redrawn when any of them changes.
     selectedType();
     selectedTier();
     selectedRegion();
+    multiSelect();
+    selectedIds();
     mapReady();
     renderMarkers();
+  });
+
+  createEffect(() => {
+    if (selectedType() === 'all' && multiSelect()) exitMultiSelect();
+  });
+
+  createEffect(() => {
+    if (!multiSelect()) return;
+    const visible = new Set(visibleClaims().map((item) => item.claim.id));
+    const current = selectedIds();
+    const next = new Set([...current].filter((id) => visible.has(id)));
+    if (next.size !== current.size) setSelectedIds(next);
   });
 
   createEffect(() => {
@@ -405,6 +601,10 @@ export default function MapApp(props: MapAppProps) {
         instance.on('markerclick', (payload) => {
           const event = payload as { markerId?: string };
           if (!event.markerId) return;
+          if (multiSelect()) {
+            toggleClaimSelection(event.markerId);
+            return;
+          }
           const claim = markerClaims.get(event.markerId);
           if (claim) selectClaim(claim);
         });
@@ -428,6 +628,31 @@ export default function MapApp(props: MapAppProps) {
     <div class="map-shell">
       <div class="map-canvas" ref={mapElement} />
 
+      <Show when={rangeSelecting()}>
+        <div
+          class="selection-overlay"
+          ref={overlayElement}
+          onPointerDown={beginRangeDrag}
+          onPointerMove={moveRangeDrag}
+          onPointerUp={(event) => void endRangeDrag(event)}
+          onPointerCancel={cancelRangeSelection}
+        >
+          <Show when={dragBox()} keyed>
+            {(box) => (
+              <div
+                class="selection-rect"
+                style={{
+                  left: `${box.left}px`,
+                  top: `${box.top}px`,
+                  width: `${box.width}px`,
+                  height: `${box.height}px`,
+                }}
+              />
+            )}
+          </Show>
+        </div>
+      </Show>
+
       <Show when={!mapReady() && !mapError()}>
         <div class="map-loading">
           <div class="spinner" />
@@ -445,7 +670,10 @@ export default function MapApp(props: MapAppProps) {
 
       <aside
         class="control-panel panel"
-        classList={{ 'has-detail': Boolean(selectedClaim()) }}
+        classList={{
+          'has-detail': Boolean(selectedClaim()),
+          'has-aggregate': multiPanelVisible(),
+        }}
       >
         <div class="panel-heading">
           <h1>放置設備マップ</h1>
@@ -473,10 +701,22 @@ export default function MapApp(props: MapAppProps) {
             <select
               id="item-tier"
               value={String(selectedTier())}
+              style={{
+                'background-color': tierColorCss(selectedTier()),
+                color: tierContrastColorCss(selectedTier()),
+                'border-color': `${tierContrastColorCss(selectedTier())}66`,
+                'background-image':
+                  'linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%)',
+                'font-weight': 650,
+              }}
               onChange={(event) => setSelectedTier(Number(event.currentTarget.value))}
             >
               <For each={tierOptions}>
-                {(tier) => <option value={String(tier)}>T{tier} 以上</option>}
+                {(tier) => (
+                  <option value={String(tier)} style={{ color: tierTextColorCss(tier) }}>
+                    T{tier} 以上
+                  </option>
+                )}
               </For>
             </select>
           </div>
@@ -495,22 +735,52 @@ export default function MapApp(props: MapAppProps) {
           </div>
         </div>
 
-        <div class="legend">
-          <div class="legend-title">マーカー色 = 対象設備の最高ティア</div>
-          <div class="legend-items">
-            <For each={TIER_COLORS}>
-              {(color, index) => (
-                <span class="legend-item">
-                  <span
-                    class="swatch"
-                    style={{ background: `#${color.toString(16).padStart(6, '0')}` }}
-                  />
-                  T{index() + 1}
-                </span>
-              )}
-            </For>
-          </div>
+        <div class="selection-controls">
+          <button
+            type="button"
+            class="tab"
+            classList={{ active: multiSelect() }}
+            aria-pressed={multiSelect()}
+            disabled={selectedType() === 'all'}
+            title={
+              selectedType() === 'all'
+                ? '設備タイプを選ぶと複数都市の合計を使えます'
+                : 'マーカーをクリックして複数都市を選択します'
+            }
+            onClick={toggleMultiSelect}
+          >
+            {multiSelect() ? '複数選択を終了' : '複数都市を選択'}
+          </button>
+          <Show when={multiSelect()}>
+            <button
+              type="button"
+              class="tab"
+              classList={{ active: rangeSelecting() }}
+              aria-pressed={rangeSelecting()}
+              onClick={toggleRangeSelection}
+            >
+              {rangeSelecting() ? '範囲選択を中止' : '範囲選択'}
+            </button>
+            <button
+              type="button"
+              class="tab"
+              disabled={selectedIds().size === 0}
+              onClick={clearSelection}
+            >
+              クリア
+            </button>
+          </Show>
         </div>
+
+        <Show when={multiSelect()}>
+          <p class="note selection-note">
+            {rangeSelecting()
+              ? '地図上をドラッグして囲んだ都市を選択します。'
+              : selectedIds().size > 0
+                ? `${selectedIds().size}都市を選択中。マーカーをクリックすると追加・解除します。`
+                : 'マーカーをクリックすると都市を選択できます。'}
+          </p>
+        </Show>
 
         <div class="summary">
           <div>
@@ -519,7 +789,15 @@ export default function MapApp(props: MapAppProps) {
           <div>
             <strong>{formatNumber(visibleFacilityCount())}</strong> 台
           </div>
-          <div class="muted">T{selectedTier()} 以上の設備</div>
+          <div class="muted">
+            <span
+              class="tier-pill"
+              style={tierHighlight(selectedTier())}
+            >
+              T{selectedTier()}
+            </span>{' '}
+            以上の設備
+          </div>
         </div>
 
         <p class="note">
@@ -551,7 +829,13 @@ export default function MapApp(props: MapAppProps) {
               <div class="detail-header">
                 <div>
                   <div class="eyebrow">
-                    {claim.regionName} / Claim T{claim.tier}
+                    {claim.regionName} /{' '}
+                    <span
+                      class="tier-pill"
+                      style={tierHighlight(claim.tier)}
+                    >
+                      Claim T{claim.tier}
+                    </span>
                   </div>
                   <h2>{claim.name}</h2>
                 </div>
@@ -610,7 +894,12 @@ export default function MapApp(props: MapAppProps) {
                         {(row) => (
                           <tr classList={{ selected: row.tier === selectedTier() }}>
                             <td class="tier-cell">
-                              <strong>T{row.tier}</strong>
+                              <span
+                                class="tier-pill"
+                                style={tierHighlight(row.tier)}
+                              >
+                                T{row.tier}
+                              </span>
                               <span class="recipe-name" title={recipeDetail(row.recipe)}>
                                 {row.recipe.name}
                               </span>
@@ -646,7 +935,13 @@ export default function MapApp(props: MapAppProps) {
                         <For each={entry.tiers}>
                           {(tier) => (
                             <span class="tier-chip">
-                              T{tier[0]} ×{tier[1].count}
+                              <span
+                                class="tier-pill"
+                                style={tierHighlight(tier[0])}
+                              >
+                                T{tier[0]}
+                              </span>{' '}
+                              ×{tier[1].count}
                               <span class="muted">
                                 {' '}
                                 / {formatNumber(tier[1].slots)}枠
@@ -669,6 +964,148 @@ export default function MapApp(props: MapAppProps) {
               </div>
             </aside>
           )}
+      </Show>
+
+      <Show when={multiPanelVisible()}>
+        <aside class="detail-panel panel aggregate-panel">
+          <div class="detail-header">
+            <div>
+              <div class="eyebrow">{selectedType()}</div>
+              <h2>複数都市の合計</h2>
+              <span class="tier-badge" style={tierHighlight(selectedTier())}>
+                原料T{selectedTier()}以上
+              </span>
+            </div>
+            <button
+              type="button"
+              class="icon-button"
+              aria-label="複数選択を終了"
+              onClick={exitMultiSelect}
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <div class="summary">
+            <div>
+              <strong>{selectedClaimRows().length}</strong> 都市
+            </div>
+            <div>
+              <strong>{formatNumber(selectedFacilityCount())}</strong> 台
+            </div>
+            <div>
+              <strong>{formatNumber(selectedSlotCount())}</strong> 枠
+            </div>
+          </div>
+
+          <Show
+            when={aggregate()}
+            keyed
+            fallback={
+              <p class="note">
+                <span
+                  class="tier-pill"
+                  style={tierHighlight(selectedTier())}
+                >
+                  T{selectedTier()}
+                </span>
+                のレシピがないため合計を表示できません。
+              </p>
+            }
+          >
+            {(total) => (
+              <>
+                <div class="material-section">
+                  <h3>投入素材</h3>
+                  <table class="capacity-table material-table">
+                    <thead>
+                      <tr>
+                        <th>素材</th>
+                        <th>数量</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <For each={total.inputs}>
+                        {(item) => (
+                          <tr>
+                            <td>{item.name}</td>
+                            <td>{formatNumber(item.qty)}</td>
+                          </tr>
+                        )}
+                      </For>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="material-section">
+                  <h3>産出素材</h3>
+                  <table class="capacity-table material-table">
+                    <thead>
+                      <tr>
+                        <th>素材</th>
+                        <th>数量</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <For each={total.outputs}>
+                        {(item) => (
+                          <tr>
+                            <td>{item.name}</td>
+                            <td>{formatNumber(item.qty)}</td>
+                          </tr>
+                        )}
+                      </For>
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </Show>
+
+          <div class="selected-claims">
+            <h3>選択中の都市</h3>
+            <For each={selectedClaimRows()}>
+              {(row) => (
+                <div class="facility-row">
+                  <div class="facility-type">
+                    <span class="claim-name">
+                      {row.claim.name}{' '}
+                      <span
+                        class="claim-tier"
+                        style={tierHighlight(row.claim.tier)}
+                      >
+                        T{row.claim.tier}
+                      </span>
+                    </span>
+                    <span class="muted">
+                      {row.claim.regionName} / {row.eligible.count}台
+                    </span>
+                  </div>
+                  <div class="claim-actions">
+                    <span class="tier-chip">
+                      {formatNumber(row.eligible.slots)}枠
+                    </span>
+                    <button
+                      type="button"
+                      class="icon-button remove-claim"
+                      aria-label={`${row.claim.name}の選択を解除`}
+                      title="選択を解除"
+                      onClick={() => toggleClaimSelection(row.claim.id)}
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </For>
+          </div>
+
+          <Show when={aggregate()}>
+            <p class="note">
+              投入素材は補助資材を含むレシピ全素材×合計枠、産出素材も同様に1回分の産出数×合計枠です。同じ枠をTier間で共有するため、Tierを変えた合計とは足せません。
+            </p>
+          </Show>
+        </aside>
       </Show>
 
       <a

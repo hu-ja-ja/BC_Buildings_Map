@@ -2,6 +2,7 @@ import {
   type Claim,
   type FacilityType,
   type Recipe,
+  type RecipeItem,
   type RecipesData,
 } from './facilities';
 
@@ -18,6 +19,19 @@ export interface CapacityRow {
   recipe: Recipe;
   input: number;
   output: number;
+}
+
+export interface AggregateMaterial {
+  name: string;
+  qty: number;
+}
+
+export interface AggregateCapacity {
+  count: number;
+  slots: number;
+  recipe: Recipe;
+  inputs: AggregateMaterial[];
+  outputs: AggregateMaterial[];
 }
 
 /**
@@ -72,4 +86,44 @@ export function capacityRows(
     });
   }
   return rows;
+}
+
+function scaleItems(items: RecipeItem[], slots: number): AggregateMaterial[] {
+  const totals = new Map<string, number>();
+  for (const item of items) {
+    totals.set(item.name, (totals.get(item.name) ?? 0) + item.qty * slots);
+  }
+  return [...totals.entries()].map(([name, qty]) => ({ name, qty }));
+}
+
+/**
+ * Combines the selected tier's recipe across several claims.
+ * Materials are the full recipe list (reagents included) times the summed
+ * eligible slots, so the result is an independent maximum like a single
+ * claim's capacity row.
+ */
+export function aggregateCapacity(
+  claims: Claim[],
+  type: FacilityType,
+  tier: number,
+  recipes: RecipesData,
+): AggregateCapacity | null {
+  const recipe = recipes.types[type]?.[String(tier)];
+  if (!recipe) return null;
+
+  let count = 0;
+  let slots = 0;
+  for (const claim of claims) {
+    const eligible = eligibleFacilities(claim, type, tier);
+    count += eligible.count;
+    slots += eligible.slots;
+  }
+
+  return {
+    count,
+    slots,
+    recipe,
+    inputs: scaleItems(recipe.inputs, slots),
+    outputs: scaleItems(recipe.outputs, slots),
+  };
 }

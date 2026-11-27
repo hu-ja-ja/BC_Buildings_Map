@@ -6,6 +6,7 @@ import {
   type RecipesData,
 } from './facilities';
 import {
+  aggregateCapacity,
   capacityRows,
   eligibleFacilities,
 } from './capacity';
@@ -148,4 +149,45 @@ test('empty claims produce no capacity rows', () => {
     slots: 0,
     maxTier: 0,
   });
+});
+
+test('aggregate multiplies every recipe material by the summed slots', () => {
+  const materialRecipes: RecipesData = {
+    ...recipes,
+    types: {
+      ...recipes.types,
+      Smelter: {
+        '1': {
+          ...recipe('Smelt T1', 2, 2),
+          inputs: [
+            { name: 'Ore', qty: 1 },
+            { name: 'Wood', qty: 1 },
+          ],
+          outputs: [{ name: 'Bar', qty: 2 }],
+        },
+      },
+    },
+  };
+  const second: Claim = {
+    ...claim,
+    id: '2',
+    name: 'Second Claim',
+    facilities: {
+      Smelter: { '1': { count: 1, slots: 10 } },
+    },
+  };
+
+  const total = aggregateCapacity([claim, second], 'Smelter', 1, materialRecipes);
+  assert.ok(total);
+  assert.equal(total.count, 4);
+  assert.equal(total.slots, 50);
+  assert.deepEqual(total.inputs, [
+    { name: 'Ore', qty: 50 },
+    { name: 'Wood', qty: 50 },
+  ]);
+  assert.deepEqual(total.outputs, [{ name: 'Bar', qty: 100 }]);
+});
+
+test('aggregate returns null when the selected tier has no recipe', () => {
+  assert.equal(aggregateCapacity([claim], 'Smelter', 2, recipes), null);
 });

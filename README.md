@@ -45,6 +45,14 @@ The detail panel shows the selected facility type's table; the facility
 breakdown is shown below it. The facility type, input tier and region
 selections are stored in `localStorage`.
 
+Multi-city selection is available for one facility type at a time. Click
+markers in multi-select mode or drag a rectangle to select claims. The
+aggregate panel shows the summed eligible slots and the selected input tier's
+full recipe inputs (reagents included) and outputs multiplied by those slots.
+This aggregate material total is a different definition from the detail
+panel's primary-input-only number, and different tiers still must not be
+added together.
+
 ## Development
 
 Requirements: [mise](https://mise.jdx.dev/) and Node 26 / pnpm 12.
@@ -104,6 +112,9 @@ assumption is visible.
   special tier override.
 - `recipes.json` keeps the full `inputs` for display and adds
   `primaryInputTotal` / `primaryInputName` for the capacity calculation.
+- Map markers follow Brico's dark-theme `--bc-tier-color-1..10`; panel text,
+  chips and legend labels follow the light-theme values. T9 text is lifted
+  slightly for contrast on the dark panel.
 - Claims without coordinates or without any of the six facility types are not
   written to the snapshot.
 - The map is rendered from an external iframe SDK. If maps.trinit.is is
