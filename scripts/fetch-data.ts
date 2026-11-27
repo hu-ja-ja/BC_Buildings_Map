@@ -11,7 +11,8 @@ const API_BASE = 'https://bitjita.com';
 const USER_AGENT =
   'BC_Buildings_Map/0.1 (+https://github.com/hu-ja-ja/BC_Buildings_Map)';
 const APP_IDENTIFIER = 'BC_Buildings_Map';
-const REQUEST_INTERVAL_MS = 260; // about 230 requests/minute, under the 250/min limit
+// about 230 requests/minute by default, under the 250/min limit
+const REQUEST_INTERVAL_MS = Number(process.env.REQUEST_INTERVAL_MS ?? 260);
 const WORKERS = 4;
 const OUT_PATH = fileURLToPath(new URL('../src/data/claims.json', import.meta.url));
 

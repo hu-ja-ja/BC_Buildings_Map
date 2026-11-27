@@ -1,0 +1,40 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: '0 19 * * *' # 04:00 JST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # A PAT is required: pushes made with GITHUB_TOKEN do not trigger Deploy.
+          token: ${{ secrets.DATA_UPDATE_TOKEN }}
+      - uses: jdx/mise-action@v5.3.0
+      - run: mise run install
+      - name: Fetch data
+        env:
+          REQUEST_INTERVAL_MS: 500
+        run: mise run data
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/claims.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "chore: refresh claim data"
+          git push

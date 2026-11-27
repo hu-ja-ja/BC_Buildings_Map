@@ -73,17 +73,26 @@ mise run build
 
 ## Data updates
 
-Claims and facilities are fetched manually:
+Claims and facilities are refreshed automatically every day at 04:00 JST by the
+`Update data` workflow. It calls the BitJita API for every claim with
+coordinates, limited to about 120 requests per minute and taking 10-12 minutes.
+If any claim fails to fetch, the workflow exits with an error without
+committing, so the existing snapshot stays in place.
+
+When the data changed, the workflow commits `src/data/claims.json` and pushes
+it; the push triggers the `Deploy` workflow. The push uses the
+`DATA_UPDATE_TOKEN` secret, a fine-grained PAT with `Contents: Read and write`
+access to this repository. Without that secret the workflow cannot push the
+update, and the deployed site stays unchanged.
+
+Manual refresh (about 230 requests per minute, 4-6 minutes):
 
 ```sh
 mise run data
 ```
 
-This calls the BitJita API for every claim with coordinates. It takes about
-4-6 minutes and writes `src/data/claims.json`. The API is rate-limited to 250
-requests per minute; the script stays below that. If any claim fails to fetch,
-the script exits with an error and leaves the existing snapshot untouched.
-Commit the updated snapshot and push to deploy.
+Commit the updated snapshot and push to deploy. The workflow can also be run
+from the Actions tab (`Update data` > Run workflow).
 
 `src/data/recipes.json` contains one representative recipe per facility type
 and tier. It was generated from Brico's Toolbox data version `2026-11-18`.
