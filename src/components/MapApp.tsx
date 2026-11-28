@@ -8,6 +8,7 @@ import {
   Show,
 } from 'solid-js';
 import { ExternalLink, Info, X } from 'lucide-solid';
+import DropdownSelect, { type DropdownOption } from './DropdownSelect';
 import claimsJson from '../data/claims.json';
 import recipesJson from '../data/recipes.json';
 import {
@@ -26,7 +27,6 @@ import {
   mapTierColor,
   tierColorCss,
   tierContrastColorCss,
-  tierTextColorCss,
 } from '../lib/facilities';
 import {
   aggregateCapacity,
@@ -263,9 +263,12 @@ export default function MapApp(props: MapAppProps) {
       .map(([id, name]) => ({ id: String(id), name }));
   });
 
-  const tierOptions = Array.from({ length: 10 }, (_, index) => index + 1);
+  const tierOptions: DropdownOption[] = Array.from({ length: 10 }, (_, index) => {
+    const tier = index + 1;
+    return { value: String(tier), label: `T${tier} 以上`, swatch: tierColorCss(tier) };
+  });
 
-  const typeOptions: Array<{ value: FacilitySelection; label: string }> = [
+  const typeOptions: DropdownOption[] = [
     { value: 'all', label: 'すべての設備' },
     ...FACILITY_TYPES.map((type) => ({
       value: type,
@@ -698,58 +701,44 @@ export default function MapApp(props: MapAppProps) {
 
         <div class="field">
           <label for="facility-type">設備タイプ</label>
-          <select
+          <DropdownSelect
             id="facility-type"
             value={selectedType()}
-            onChange={(event) =>
-              setSelectedType(event.currentTarget.value as FacilitySelection)
-            }
-          >
-            <For each={typeOptions}>
-              {(option) => <option value={option.value}>{option.label}</option>}
-            </For>
-          </select>
+            options={typeOptions}
+            onChange={(value) => setSelectedType(value as FacilitySelection)}
+          />
         </div>
 
         <div class="field-grid">
           <div class="field">
             <label for="item-tier">原料Tier</label>
-            <select
+            <DropdownSelect
               id="item-tier"
               value={String(selectedTier())}
-              style={{
+              options={tierOptions}
+              onChange={(value) => setSelectedTier(Number(value))}
+              triggerStyle={{
                 'background-color': tierColorCss(selectedTier()),
                 color: tierContrastColorCss(selectedTier()),
                 'border-color': `${tierContrastColorCss(selectedTier())}66`,
-                'background-image':
-                  'linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%)',
                 'font-weight': 650,
               }}
-              onChange={(event) => setSelectedTier(Number(event.currentTarget.value))}
-            >
-              <For each={tierOptions}>
-                {(tier) => (
-                  <option value={String(tier)} style={{ color: tierTextColorCss(tier) }}>
-                    T{tier} 以上
-                  </option>
-                )}
-              </For>
-            </select>
+            />
           </div>
           <div class="field">
             <label for="region">リージョン</label>
-            <select
+            <DropdownSelect
               id="region"
               value={selectedRegion()}
-              onChange={(event) => setSelectedRegion(event.currentTarget.value)}
-            >
-              <option value="all">全リージョン</option>
-              <For each={regions()}>
-                {(region) => (
-                  <option value={region.id}>R{region.id} {region.name}</option>
-                )}
-              </For>
-            </select>
+              options={[
+                { value: 'all', label: '全リージョン' },
+                ...regions().map((region) => ({
+                  value: region.id,
+                  label: `R${region.id} ${region.name}`,
+                })),
+              ]}
+              onChange={(value) => setSelectedRegion(value)}
+            />
           </div>
         </div>
 
