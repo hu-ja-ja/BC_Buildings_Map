@@ -25,6 +25,7 @@ import {
   facilityTotal,
   formatNumber,
   mapTierColor,
+  selectableFacilityTiers,
   tierColorCss,
   tierContrastColorCss,
 } from '../lib/facilities';
@@ -227,6 +228,10 @@ function tierHighlight(tier: number): Record<string, string> {
   };
 }
 
+function hasRecipes(type: FacilitySelection): boolean {
+  return type !== 'all' && Object.keys(recipes.types[type] ?? {}).length > 0;
+}
+
 export default function MapApp(props: MapAppProps) {
   let mapElement!: HTMLDivElement;
   let overlayElement!: HTMLDivElement;
@@ -263,9 +268,17 @@ export default function MapApp(props: MapAppProps) {
       .map(([id, name]) => ({ id: String(id), name }));
   });
 
-  const tierOptions: DropdownOption[] = Array.from({ length: 10 }, (_, index) => {
-    const tier = index + 1;
-    return { value: String(tier), label: `T${tier} 以上`, swatch: tierColorCss(tier) };
+  const tierOptions = createMemo<DropdownOption[]>(() => {
+    const type = selectedType();
+    const tiers =
+      type === 'all'
+        ? Array.from({ length: 10 }, (_, index) => index + 1)
+        : selectableFacilityTiers(type, claims, recipes);
+    return tiers.map((tier) => ({
+      value: String(tier),
+      label: `T${tier} 以上`,
+      swatch: tierColorCss(tier),
+    }));
   });
 
   const typeOptions: DropdownOption[] = [
@@ -358,7 +371,7 @@ export default function MapApp(props: MapAppProps) {
     const label = facilityLabel(type);
     for (const summary of visibleClaims()) {
       const capacityText =
-        type !== 'all'
+        type !== 'all' && hasRecipes(type)
           ? summary.hasRecipe
             ? ` | T${tier} 投入${formatNumber(summary.input)} 精製${formatNumber(summary.output)}`
             : ` | T${tier} レシピなし`
@@ -567,6 +580,15 @@ export default function MapApp(props: MapAppProps) {
   });
 
   createEffect(() => {
+    const options = tierOptions();
+    const last = options[options.length - 1];
+    if (!last || options.some((option) => Number(option.value) === selectedTier())) {
+      return;
+    }
+    setSelectedTier(Number(last.value));
+  });
+
+  createEffect(() => {
     if (!selectedClaim()) return;
     queueMicrotask(() => detailPanel?.focus({ preventScroll: true }));
   });
@@ -715,7 +737,7 @@ export default function MapApp(props: MapAppProps) {
             <DropdownSelect
               id="item-tier"
               value={String(selectedTier())}
-              options={tierOptions}
+              options={tierOptions()}
               onChange={(value) => setSelectedTier(Number(value))}
               triggerStyle={{
                 'background-color': tierColorCss(selectedTier()),
@@ -889,7 +911,13 @@ export default function MapApp(props: MapAppProps) {
 
                 <Show
                   when={activeCapacityRows().length > 0}
-                  fallback={<p class="muted">このタイプの容量データはありません。</p>}
+                  fallback={
+                    <p class="muted">
+                      {hasRecipes(activeTab())
+                        ? 'このタイプの容量データはありません。'
+                        : '精製レシピがないため、台数と枠のみ表示します。'}
+                    </p>
+                  }
                 >
                   <table class="capacity-table">
                     <thead>
@@ -935,9 +963,11 @@ export default function MapApp(props: MapAppProps) {
                   </table>
                 </Show>
 
-                <p class="note">
-                  枠は対象設備の同時クラフト枠の合計です。投入前・精製後は1回分のレシピ数量×枠で、投入前は主原料のみ（タンニン・木材・建設資材などの補助資材は含みません）。同じ枠をTier間で共有するため、各行は独立した最大値で、行同士は合計できません。
-                </p>
+                <Show when={activeCapacityRows().length > 0}>
+                  <p class="note">
+                    枠は対象設備の同時クラフト枠の合計です。投入前・精製後は1回分のレシピ数量×枠で、投入前は主原料のみ（タンニン・木材・建設資材などの補助資材は含みません）。同じ枠をTier間で共有するため、各行は独立した最大値で、行同士は合計できません。
+                  </p>
+                </Show>
               </div>
 
               <div class="facility-breakdown">
@@ -1027,15 +1057,24 @@ export default function MapApp(props: MapAppProps) {
             when={aggregate()}
             keyed
             fallback={
-              <p class="note">
-                <span
-                  class="tier-pill"
-                  style={tierHighlight(selectedTier())}
-                >
-                  T{selectedTier()}
-                </span>
-                のレシピがないため合計を表示できません。
-              </p>
+              <Show
+                when={hasRecipes(selectedType())}
+                fallback={
+                  <p class="note">
+                    精製レシピがないため、台数と枠のみ表示します。
+                  </p>
+                }
+              >
+                <p class="note">
+                  <span
+                    class="tier-pill"
+                    style={tierHighlight(selectedTier())}
+                  >
+                    T{selectedTier()}
+                  </span>
+                  のレシピがないため合計を表示できません。
+                </p>
+              </Show>
             }
           >
             {(total) => (

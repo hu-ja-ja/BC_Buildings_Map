@@ -18,6 +18,7 @@ test('extractFacilities picks the highest-capacity function and aggregates by ti
     building('Smelter', [{ level: 2, concurrent_crafts_per_player: 10 }]),
     building('Kiln', [{ level: 3, concurrent_crafts_per_player: 20 }]),
     building('Unknown', [{ level: 2, concurrent_crafts_per_player: 10 }]),
+    building('Orchard', [{ level: 3, concurrent_crafts_per_player: 1 }]),
     building('Loom', null),
     building('Loom', [{ level: 0, concurrent_crafts_per_player: 10 }]),
     building('Loom', [{ level: 11, concurrent_crafts_per_player: 10 }]),
@@ -27,6 +28,7 @@ test('extractFacilities picks the highest-capacity function and aggregates by ti
   assert.deepEqual(extractFacilities(buildings), {
     Smelter: { '2': { count: 2, slots: 20 } },
     Kiln: { '3': { count: 1, slots: 20 } },
+    'Peach Orchard': { '3': { count: 1, slots: 1 } },
   });
 });
 

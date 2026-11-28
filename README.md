@@ -19,12 +19,23 @@ Passive crafting facilities only:
 - Tanning Tub
 - Oven
 - Cask
+- Apiary
+- Peach Orchard
+- Animal Hutch
 
 Grinder is excluded because the current data has no passive recipes for it.
 Walls, ornaments, storage, trade buildings and other structures are not counted.
 
+Apiary, Peach Orchard and Animal Hutch have no refining recipe, so they are
+shown with their count and concurrent craft slots only. BitJita reports the
+Peach Orchard building as the generic `Orchard` type; the snapshot stores it as
+`Peach Orchard`.
+
 A facility of tier T can process an input item of tier T or lower. The map
-filters facilities with `facility tier >= selected input tier`.
+filters facilities with `facility tier >= selected input tier`. The input tier
+selector offers only the tiers that exist for the selected facility type
+(recipes for refining facilities, building levels otherwise), so Oven and Cask
+offer T1 only. Facilities without recipes use their building level as the tier.
 
 Capacity is calculated from each station's concurrent craft capacity:
 
@@ -115,8 +126,11 @@ touch devices), so the assumption is visible.
 
 ## Capacity model notes
 
-- Oven and Cask currently have only tier 1 recipes. Higher-tier stations still
-  accept tier 1 recipes, which are included in the T1 row.
+- Oven and Cask currently have only tier 1 recipes, so the input tier selector
+  offers T1 only. Higher-tier stations still accept tier 1 recipes, which are
+  included in the T1 row.
+- Apiary, Peach Orchard and Animal Hutch have no recipe data. The capacity
+  table is replaced by a note and the multi-city panel shows counts and slots.
 - Cask uses the basic 1 -> 1 macerate recipe, not the large 5 -> 50 bulk recipe.
 - Ancient world stations use the API function level, so they are T2. There is no
   special tier override.

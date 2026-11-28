@@ -1,10 +1,18 @@
-export const FACILITY_TYPES = [
+// Facilities that refine tiered input and have recipes in recipes.json.
+export const REFINING_FACILITY_TYPES = [
   'Smelter',
   'Kiln',
   'Loom',
   'Tanning Tub',
   'Oven',
   'Cask',
+] as const;
+
+export const FACILITY_TYPES = [
+  ...REFINING_FACILITY_TYPES,
+  'Apiary',
+  'Peach Orchard',
+  'Animal Hutch',
 ] as const;
 
 export type FacilityType = (typeof FACILITY_TYPES)[number];
@@ -55,7 +63,7 @@ export interface Recipe {
 export interface RecipesData {
   source: string;
   dataVersion: string;
-  types: Record<FacilityType, Record<string, Recipe>>;
+  types: Partial<Record<FacilityType, Record<string, Recipe>>>;
 }
 
 export const FACILITY_LABELS: Record<
@@ -68,6 +76,9 @@ export const FACILITY_LABELS: Record<
   'Tanning Tub': { en: 'Tanning Tub', ja: 'なめし槽' },
   Oven: { en: 'Oven', ja: 'オーブン' },
   Cask: { en: 'Cask', ja: '樽' },
+  Apiary: { en: 'Apiary', ja: '養蜂箱' },
+  'Peach Orchard': { en: 'Peach Orchard', ja: '桃の木' },
+  'Animal Hutch': { en: 'Animal Hutch', ja: '動物小屋' },
 };
 
 // Brico's Toolbox "BitCraft Tier Colors" (light theme): UI text and chips.
@@ -144,4 +155,27 @@ export function facilityTiers(claim: Claim, type: FacilityType): Array<[number, 
 
 export function facilityTotal(claim: Claim, type: FacilityType): number {
   return facilityTiers(claim, type).reduce((sum, [, data]) => sum + data.count, 0);
+}
+
+/**
+ * Tiers the input-tier filter can offer for `type`.
+ * Refining facilities are limited to tiers that have a recipe (Oven/Cask: T1
+ * only); facilities without recipes fall back to their building levels.
+ */
+export function selectableFacilityTiers(
+  type: FacilityType,
+  claims: Claim[],
+  recipes: RecipesData,
+): number[] {
+  const recipeTiers = Object.keys(recipes.types[type] ?? {}).map(Number);
+  if (recipeTiers.length > 0) return recipeTiers.sort((a, b) => a - b);
+
+  let maxTier = 0;
+  for (const claim of claims) {
+    for (const key of Object.keys(claim.facilities[type] ?? {})) {
+      maxTier = Math.max(maxTier, Number(key));
+    }
+  }
+  if (maxTier === 0) return [1];
+  return Array.from({ length: maxTier }, (_, index) => index + 1);
 }
