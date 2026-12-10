@@ -24,8 +24,6 @@ jobs:
       - uses: jdx/mise-action@v5.3.0
       - run: mise run install
       - name: Fetch data
-        env:
-          REQUEST_INTERVAL_MS: 500
         run: mise run data
       - name: Commit data
         run: |

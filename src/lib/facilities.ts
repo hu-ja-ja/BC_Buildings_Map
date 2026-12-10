@@ -27,12 +27,15 @@ export type ClaimFacilities = Partial<
   Record<FacilityType, Record<string, FacilityTierData>>
 >;
 
+export type SettlementKind = 'Township' | 'Homestead' | 'Starter';
+
 export interface Claim {
   id: string;
   name: string;
   regionId: number;
   regionName: string;
   tier: number;
+  kind: SettlementKind | null;
   x: number;
   y: number;
   facilities: ClaimFacilities;
@@ -144,6 +147,10 @@ export function formatNumber(value: number): string {
 export function facilityLabel(type: FacilitySelection): string {
   if (type === 'all') return '全設備';
   return FACILITY_LABELS[type].en;
+}
+
+export function claimTierLabel(claim: Claim): string {
+  return claim.kind ? `${claim.kind} T${claim.tier}` : `T${claim.tier}`;
 }
 
 export function facilityTiers(claim: Claim, type: FacilityType): Array<[number, FacilityTierData]> {

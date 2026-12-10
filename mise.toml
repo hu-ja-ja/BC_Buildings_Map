@@ -23,5 +23,5 @@ description = "Run the unit tests"
 run = "pnpm test"
 
 [tasks.data]
-description = "Refresh claim and facility data from BitJita (about 5 minutes)"
+description = "Refresh claim and facility data from the relay mirror (about 2 minutes)"
 run = "pnpm data"

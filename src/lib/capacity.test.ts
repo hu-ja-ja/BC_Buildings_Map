@@ -53,6 +53,7 @@ const claim: Claim = {
   regionId: 1,
   regionName: 'Test',
   tier: 3,
+  kind: null,
   x: 100,
   y: 100,
   facilities: {

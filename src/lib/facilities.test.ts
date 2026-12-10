@@ -4,6 +4,7 @@ import {
   type Claim,
   type Recipe,
   type RecipesData,
+  claimTierLabel,
   selectableFacilityTiers,
 } from './facilities';
 
@@ -25,6 +26,7 @@ function claim(facilities: Claim['facilities']): Claim {
     regionId: 1,
     regionName: 'Test',
     tier: 1,
+    kind: null,
     x: 0,
     y: 0,
     facilities,
@@ -47,4 +49,16 @@ test('facilities without recipes fall back to their building levels', () => {
   assert.deepEqual(selectableFacilityTiers('Apiary', claims, recipes), [1]);
   assert.deepEqual(selectableFacilityTiers('Peach Orchard', claims, recipes), [1, 2, 3]);
   assert.deepEqual(selectableFacilityTiers('Animal Hutch', claims, recipes), [1]);
+});
+
+test('claimTierLabel prefixes township/homestead kinds', () => {
+  assert.equal(
+    claimTierLabel({ ...claims[0], tier: 6, kind: 'Township' }),
+    'Township T6',
+  );
+  assert.equal(
+    claimTierLabel({ ...claims[0], tier: 4, kind: 'Homestead' }),
+    'Homestead T4',
+  );
+  assert.equal(claimTierLabel(claims[0]), 'T1');
 });

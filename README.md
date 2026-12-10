@@ -4,8 +4,9 @@ A static web map of BitCraft Online claims, showing the number of passive
 crafting facilities per claim and the refining capacity before/after input.
 
 The map uses [Hex Map](https://maps.trinit.is) by trinit.is. Claim and building
-data comes from [BitJita](https://bitjita.com). Representative refining recipes
-come from [Brico's Toolbox](https://brico.app).
+data comes from the public BitCraft relay mirror at
+[relay.bitcraftsync.app](https://relay.bitcraftsync.app). Representative refining
+recipes come from [Brico's Toolbox](https://brico.app).
 
 Not affiliated with Clockwork Labs.
 
@@ -27,9 +28,7 @@ Grinder is excluded because the current data has no passive recipes for it.
 Walls, ornaments, storage, trade buildings and other structures are not counted.
 
 Apiary, Peach Orchard and Animal Hutch have no refining recipe, so they are
-shown with their count and concurrent craft slots only. BitJita reports the
-Peach Orchard building as the generic `Orchard` type; the snapshot stores it as
-`Peach Orchard`.
+shown with their count and concurrent craft slots only.
 
 A facility of tier T can process an input item of tier T or lower. The map
 filters facilities with `facility tier >= selected input tier`. The input tier
@@ -85,10 +84,15 @@ mise run build
 ## Data updates
 
 Claims and facilities are refreshed automatically every day at 04:00 JST by the
-`Update data` workflow. It calls the BitJita API for every claim with
-coordinates, limited to about 120 requests per minute and taking 10-12 minutes.
-If any claim fails to fetch, the workflow exits with an error without
+`Update data` workflow. It subscribes to the public relay mirror at
+[relay.bitcraftsync.app](https://relay.bitcraftsync.app) over WebSocket for the
+9 settlement regions (7, 8, 9, 12, 13, 14, 17, 18, 19), taking about two
+minutes. If any region fails to fetch, the workflow exits with an error without
 committing, so the existing snapshot stays in place.
+
+The claim tier is the highest learned `Tier N Township` / `Tier N Homestead`
+tech (`Starter Claim` alone is T2). Facility level and concurrent crafts come
+from `building_desc.functions`.
 
 When the data changed, the workflow commits `src/data/claims.json` and pushes
 it; the push triggers the `Deploy` workflow. If the claims and stats are
@@ -97,7 +101,7 @@ commit. The push uses the `DATA_UPDATE_TOKEN` secret, a fine-grained PAT with
 `Contents: Read and write` access to this repository. Without that secret the
 workflow cannot push the update, and the deployed site stays unchanged.
 
-Manual refresh (about 230 requests per minute, 4-6 minutes):
+Manual refresh (about two minutes):
 
 ```sh
 mise run data

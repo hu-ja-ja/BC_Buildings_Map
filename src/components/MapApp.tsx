@@ -20,6 +20,7 @@ import {
   type FacilityType,
   type Recipe,
   type RecipesData,
+  claimTierLabel,
   facilityLabel,
   facilityTiers,
   facilityTotal,
@@ -835,7 +836,7 @@ export default function MapApp(props: MapAppProps) {
 
         <div class="attribution">
           <div>
-            Data: <a href="https://bitjita.com" target="_blank" rel="noreferrer">BitJita</a>
+            Data: <a href="https://relay.bitcraftsync.app" target="_blank" rel="noreferrer">BitCraft Relay</a>
             {' / '}
             Recipes: <a href="https://brico.app" target="_blank" rel="noreferrer">brico.app</a>
             {' / '}
@@ -868,7 +869,7 @@ export default function MapApp(props: MapAppProps) {
                       class="tier-pill"
                       style={tierHighlight(claim.tier)}
                     >
-                      Claim T{claim.tier}
+                      {claimTierLabel(claim)}
                     </span>
                   </div>
                   <h2>{claim.name}</h2>
@@ -1138,7 +1139,7 @@ export default function MapApp(props: MapAppProps) {
                         class="claim-tier"
                         style={tierHighlight(row.claim.tier)}
                       >
-                        T{row.claim.tier}
+                        {claimTierLabel(row.claim)}
                       </span>
                     </span>
                     <span class="muted">
