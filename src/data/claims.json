@@ -1,13 +1,13 @@
 {
   "source": "relay.bitcraftsync.app",
   "api": "wss://relay.bitcraftsync.app:3000",
-  "generatedAt": "2026-12-17T22:38:57.950Z",
+  "generatedAt": "2026-12-18T22:35:18.741Z",
   "stats": {
-    "totalClaims": 5427,
-    "claimsWithFacilities": 993,
-    "totalFacilities": 18777,
+    "totalClaims": 5437,
+    "claimsWithFacilities": 997,
+    "totalFacilities": 19144,
     "skippedNoLocation": 0,
-    "skippedNoFacilities": 4434
+    "skippedNoFacilities": 4440
   },
   "claims": [
     {
@@ -75,7 +75,7 @@
       "name": "Altair",
       "regionId": 7,
       "regionName": "Talora",
-      "tier": 4,
+      "tier": 5,
       "kind": "Homestead",
       "x": 4041,
       "y": 8071,
@@ -112,8 +112,8 @@
       "facilities": {
         "Tanning Tub": {
           "2": {
-            "count": 3,
-            "slots": 30
+            "count": 5,
+            "slots": 50
           }
         },
         "Smelter": {
@@ -130,8 +130,8 @@
         },
         "Loom": {
           "2": {
-            "count": 4,
-            "slots": 40
+            "count": 5,
+            "slots": 50
           }
         }
       }
@@ -280,12 +280,12 @@
       "facilities": {
         "Kiln": {
           "2": {
-            "count": 2,
-            "slots": 20
+            "count": 1,
+            "slots": 10
           },
           "3": {
-            "count": 2,
-            "slots": 30
+            "count": 3,
+            "slots": 45
           }
         },
         "Oven": {
@@ -306,12 +306,12 @@
         },
         "Smelter": {
           "2": {
-            "count": 2,
-            "slots": 20
+            "count": 1,
+            "slots": 10
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 2,
+            "slots": 30
           }
         },
         "Tanning Tub": {
@@ -851,7 +851,7 @@
       "name": "Claimed area (N: 4034, E: 4114)",
       "regionId": 7,
       "regionName": "Talora",
-      "tier": 3,
+      "tier": 4,
       "kind": "Homestead",
       "x": 4114,
       "y": 8766,
@@ -899,42 +899,6 @@
       }
     },
     {
-      "id": "504403159204361200",
-      "name": "Claimed area (N: 4054, E: 4158)",
-      "regionId": 7,
-      "regionName": "Talora",
-      "tier": 2,
-      "kind": "Starter",
-      "x": 4158,
-      "y": 8746,
-      "facilities": {
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        }
-      }
-    },
-    {
       "id": "504403159636052700",
       "name": "Claimed area (N: 4061, E: 3839)",
       "regionId": 7,
@@ -950,13 +914,17 @@
             "slots": 10
           }
         },
-        "Tanning Tub": {
+        "Kiln": {
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
-        "Kiln": {
+        "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
@@ -1234,6 +1202,12 @@
       "x": 4290,
       "y": 9164,
       "facilities": {
+        "Loom": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
         "Oven": {
           "1": {
             "count": 1,
@@ -1248,20 +1222,14 @@
         },
         "Smelter": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         },
         "Kiln": {
           "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         }
       }
@@ -1822,6 +1790,12 @@
           "1": {
             "count": 2,
             "slots": 4
+          }
+        },
+        "Peach Orchard": {
+          "3": {
+            "count": 1,
+            "slots": 1
           }
         },
         "Loom": {
@@ -2522,14 +2496,10 @@
       "x": 4115,
       "y": 9438,
       "facilities": {
-        "Smelter": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
+        "Tanning Tub": {
+          "4": {
+            "count": 4,
+            "slots": 80
           }
         },
         "Animal Hutch": {
@@ -2553,17 +2523,9 @@
           }
         },
         "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 4,
+            "slots": 80
           }
         },
         "Oven": {
@@ -2572,24 +2534,16 @@
             "slots": 200
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
-          "4": {
-            "count": 1,
-            "slots": 20
-          }
-        },
         "Cask": {
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Smelter": {
+          "4": {
+            "count": 4,
+            "slots": 80
           }
         }
       }
@@ -2769,12 +2723,12 @@
       "name": "Noodles",
       "regionId": 7,
       "regionName": "Talora",
-      "tier": 4,
+      "tier": 5,
       "kind": "Township",
       "x": 3050,
       "y": 10098,
       "facilities": {
-        "Loom": {
+        "Kiln": {
           "3": {
             "count": 3,
             "slots": 45
@@ -2784,14 +2738,14 @@
             "slots": 20
           }
         },
-        "Kiln": {
+        "Loom": {
           "3": {
-            "count": 3,
-            "slots": 45
+            "count": 2,
+            "slots": 30
           },
-          "4": {
-            "count": 1,
-            "slots": 20
+          "5": {
+            "count": 2,
+            "slots": 50
           }
         },
         "Tanning Tub": {
@@ -2930,42 +2884,6 @@
           "1": {
             "count": 1,
             "slots": 2
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        }
-      }
-    },
-    {
-      "id": "504403159161791740",
-      "name": "Oleniu Talisman",
-      "regionId": 7,
-      "regionName": "Talora",
-      "tier": 3,
-      "kind": "Homestead",
-      "x": 4356,
-      "y": 9268,
-      "facilities": {
-        "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
           }
         },
         "Tanning Tub": {
@@ -3343,70 +3261,6 @@
       }
     },
     {
-      "id": "504403159328079900",
-      "name": "Quaeso",
-      "regionId": 7,
-      "regionName": "Talora",
-      "tier": 3,
-      "kind": "Homestead",
-      "x": 2750,
-      "y": 9520,
-      "facilities": {
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
-        "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
-        "Apiary": {
-          "1": {
-            "count": 3,
-            "slots": 3
-          }
-        },
-        "Oven": {
-          "1": {
-            "count": 1,
-            "slots": 50
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        }
-      }
-    },
-    {
       "id": "504403158904671300",
       "name": "Rabituza",
       "regionId": 7,
@@ -3453,8 +3307,8 @@
       "name": "Refugio",
       "regionId": 7,
       "regionName": "Talora",
-      "tier": 2,
-      "kind": "Starter",
+      "tier": 3,
+      "kind": "Township",
       "x": 4140,
       "y": 8644,
       "facilities": {
@@ -3500,26 +3354,22 @@
       "x": 3347,
       "y": 9801,
       "facilities": {
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
+        "Smelter": {
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Kiln": {
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Tanning Tub": {
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Oven": {
@@ -3528,16 +3378,16 @@
             "slots": 50
           }
         },
-        "Smelter": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
         "Animal Hutch": {
           "1": {
             "count": 1,
             "slots": 2
+          }
+        },
+        "Loom": {
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         }
       }
@@ -3623,9 +3473,9 @@
           }
         },
         "Smelter": {
-          "5": {
+          "6": {
             "count": 10,
-            "slots": 250
+            "slots": 300
           }
         },
         "Oven": {
@@ -4000,6 +3850,20 @@
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 3,
+            "slots": 30
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Kiln": {
@@ -4016,12 +3880,6 @@
           "2": {
             "count": 2,
             "slots": 20
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 3,
-            "slots": 30
           }
         },
         "Oven": {
@@ -4477,7 +4335,7 @@
       "name": "The Alleyway",
       "regionId": 7,
       "regionName": "Talora",
-      "tier": 3,
+      "tier": 4,
       "kind": "Homestead",
       "x": 3711,
       "y": 9113,
@@ -4489,9 +4347,9 @@
           }
         },
         "Kiln": {
-          "3": {
+          "4": {
             "count": 4,
-            "slots": 60
+            "slots": 80
           }
         }
       }
@@ -4599,6 +4457,42 @@
       }
     },
     {
+      "id": "504403159295495040",
+      "name": "The Dark Citadel",
+      "regionId": 7,
+      "regionName": "Talora",
+      "tier": 4,
+      "kind": "Township",
+      "x": 4043,
+      "y": 8264,
+      "facilities": {
+        "Smelter": {
+          "4": {
+            "count": 2,
+            "slots": 40
+          }
+        },
+        "Kiln": {
+          "4": {
+            "count": 2,
+            "slots": 40
+          }
+        },
+        "Loom": {
+          "4": {
+            "count": 2,
+            "slots": 40
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        }
+      }
+    },
+    {
       "id": "504403159468005900",
       "name": "The Elevator Cigarette",
       "regionId": 7,
@@ -4680,8 +4574,8 @@
             "slots": 80
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 6,
+            "slots": 90
           }
         },
         "Animal Hutch": {
@@ -4722,8 +4616,8 @@
             "slots": 60
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 4,
+            "slots": 60
           }
         },
         "Oven": {
@@ -5950,20 +5844,16 @@
             "slots": 100
           }
         },
+        "Smelter": {
+          "5": {
+            "count": 4,
+            "slots": 100
+          }
+        },
         "Peach Orchard": {
           "3": {
             "count": 3,
             "slots": 3
-          }
-        },
-        "Smelter": {
-          "4": {
-            "count": 3,
-            "slots": 60
-          },
-          "5": {
-            "count": 1,
-            "slots": 25
           }
         },
         "Animal Hutch": {
@@ -6049,6 +5939,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
         }
       }
     },
@@ -6086,6 +5982,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Tanning Tub": {
@@ -6750,6 +6650,12 @@
       "x": 5879,
       "y": 8844,
       "facilities": {
+        "Kiln": {
+          "2": {
+            "count": 4,
+            "slots": 40
+          }
+        },
         "Smelter": {
           "2": {
             "count": 1,
@@ -6760,12 +6666,6 @@
           "1": {
             "count": 1,
             "slots": 50
-          }
-        },
-        "Kiln": {
-          "2": {
-            "count": 2,
-            "slots": 20
           }
         },
         "Loom": {
@@ -7552,8 +7452,8 @@
             "slots": 30
           },
           "3": {
-            "count": 2,
-            "slots": 30
+            "count": 3,
+            "slots": 45
           }
         },
         "Loom": {
@@ -8279,6 +8179,24 @@
       }
     },
     {
+      "id": "576460754209664900",
+      "name": "Narrowanus",
+      "regionId": 8,
+      "regionName": "Ossura",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 6292,
+      "y": 8195,
+      "facilities": {
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        }
+      }
+    },
+    {
       "id": "576460752824409600",
       "name": "Neko Hirune",
       "regionId": 8,
@@ -8312,8 +8230,8 @@
             "slots": 50
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 4,
+            "slots": 120
           }
         },
         "Kiln": {
@@ -8360,6 +8278,10 @@
           "5": {
             "count": 3,
             "slots": 75
+          },
+          "6": {
+            "count": 2,
+            "slots": 60
           }
         },
         "Tanning Tub": {
@@ -8380,8 +8302,8 @@
             "slots": 50
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 3,
+            "slots": 90
           }
         },
         "Animal Hutch": {
@@ -8878,6 +8800,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         },
         "Smelter": {
@@ -9124,16 +9050,16 @@
             "slots": 125
           }
         },
+        "Cask": {
+          "1": {
+            "count": 6,
+            "slots": 300
+          }
+        },
         "Peach Orchard": {
           "3": {
             "count": 2,
             "slots": 2
-          }
-        },
-        "Cask": {
-          "1": {
-            "count": 2,
-            "slots": 100
           }
         }
       }
@@ -9185,7 +9111,7 @@
       "name": "Ravenwood",
       "regionId": 8,
       "regionName": "Ossura",
-      "tier": 5,
+      "tier": 6,
       "kind": "Township",
       "x": 7163,
       "y": 8338,
@@ -9296,29 +9222,13 @@
             "slots": 180
           }
         },
-        "Smelter": {
-          "2": {
+        "Oven": {
+          "1": {
             "count": 2,
-            "slots": 20
-          },
-          "3": {
-            "count": 4,
-            "slots": 60
-          },
-          "4": {
-            "count": 4,
-            "slots": 80
-          },
-          "5": {
-            "count": 4,
             "slots": 100
           }
         },
         "Tanning Tub": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
           "3": {
             "count": 2,
             "slots": 30
@@ -9330,12 +9240,10 @@
           "5": {
             "count": 4,
             "slots": 100
-          }
-        },
-        "Oven": {
-          "1": {
-            "count": 2,
-            "slots": 100
+          },
+          "6": {
+            "count": 6,
+            "slots": 180
           }
         },
         "Kiln": {
@@ -9346,6 +9254,24 @@
           "4": {
             "count": 2,
             "slots": 40
+          },
+          "5": {
+            "count": 4,
+            "slots": 100
+          },
+          "6": {
+            "count": 6,
+            "slots": 180
+          }
+        },
+        "Smelter": {
+          "3": {
+            "count": 4,
+            "slots": 60
+          },
+          "4": {
+            "count": 4,
+            "slots": 80
           },
           "5": {
             "count": 4,
@@ -9392,8 +9318,8 @@
             "slots": 50
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 4,
+            "slots": 120
           }
         },
         "Loom": {
@@ -9402,8 +9328,8 @@
             "slots": 50
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 4,
+            "slots": 120
           }
         },
         "Tanning Tub": {
@@ -9412,8 +9338,8 @@
             "slots": 50
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 4,
+            "slots": 120
           }
         },
         "Oven": {
@@ -9462,6 +9388,16 @@
       "x": 5958,
       "y": 8851,
       "facilities": {
+        "Tanning Tub": {
+          "5": {
+            "count": 5,
+            "slots": 125
+          },
+          "6": {
+            "count": 5,
+            "slots": 150
+          }
+        },
         "Kiln": {
           "4": {
             "count": 3,
@@ -9502,20 +9438,6 @@
           "6": {
             "count": 1,
             "slots": 30
-          }
-        },
-        "Tanning Tub": {
-          "4": {
-            "count": 2,
-            "slots": 40
-          },
-          "5": {
-            "count": 5,
-            "slots": 125
-          },
-          "6": {
-            "count": 3,
-            "slots": 90
           }
         },
         "Animal Hutch": {
@@ -9587,24 +9509,6 @@
       }
     },
     {
-      "id": "576460753396265300",
-      "name": "SafeHouse N 3543 E 6766",
-      "regionId": 8,
-      "regionName": "Ossura",
-      "tier": 2,
-      "kind": "Starter",
-      "x": 6766,
-      "y": 9256,
-      "facilities": {
-        "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        }
-      }
-    },
-    {
       "id": "576460753217873700",
       "name": "Sap Mines t3",
       "regionId": 8,
@@ -9668,6 +9572,16 @@
       "x": 6787,
       "y": 9628,
       "facilities": {
+        "Tanning Tub": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
         "Loom": {
           "2": {
             "count": 2,
@@ -9696,12 +9610,6 @@
           "3": {
             "count": 1,
             "slots": 15
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 2,
-            "slots": 20
           }
         },
         "Oven": {
@@ -9792,6 +9700,16 @@
       "x": 6354,
       "y": 8328,
       "facilities": {
+        "Smelter": {
+          "6": {
+            "count": 3,
+            "slots": 90
+          },
+          "7": {
+            "count": 6,
+            "slots": 210
+          }
+        },
         "Tanning Tub": {
           "3": {
             "count": 2,
@@ -9830,24 +9748,6 @@
           "7": {
             "count": 2,
             "slots": 70
-          }
-        },
-        "Smelter": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
-          "4": {
-            "count": 2,
-            "slots": 40
-          },
-          "5": {
-            "count": 2,
-            "slots": 50
-          },
-          "6": {
-            "count": 3,
-            "slots": 90
           }
         },
         "Apiary": {
@@ -10246,6 +10146,16 @@
       "x": 6910,
       "y": 9678,
       "facilities": {
+        "Smelter": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
+          }
+        },
         "Loom": {
           "3": {
             "count": 1,
@@ -10266,30 +10176,20 @@
             "slots": 20
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          }
-        },
         "Oven": {
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Tanning Tub": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         }
       }
@@ -10441,7 +10341,7 @@
       "name": "The Void",
       "regionId": 8,
       "regionName": "Ossura",
-      "tier": 5,
+      "tier": 6,
       "kind": "Homestead",
       "x": 5900,
       "y": 9017,
@@ -10528,6 +10428,12 @@
             "slots": 20
           }
         },
+        "Kiln": {
+          "4": {
+            "count": 3,
+            "slots": 60
+          }
+        },
         "Oven": {
           "1": {
             "count": 1,
@@ -10545,11 +10451,39 @@
             "count": 1,
             "slots": 50
           }
+        }
+      }
+    },
+    {
+      "id": "576460754252530800",
+      "name": "Tkackie",
+      "regionId": 8,
+      "regionName": "Ossura",
+      "tier": 5,
+      "kind": "Township",
+      "x": 7101,
+      "y": 8029,
+      "facilities": {
+        "Tanning Tub": {
+          "4": {
+            "count": 3,
+            "slots": 60
+          }
         },
         "Kiln": {
-          "3": {
+          "4": {
             "count": 3,
-            "slots": 45
+            "slots": 60
+          },
+          "5": {
+            "count": 3,
+            "slots": 75
+          }
+        },
+        "Smelter": {
+          "4": {
+            "count": 3,
+            "slots": 60
           }
         }
       }
@@ -10662,6 +10596,20 @@
       "x": 6127,
       "y": 9429,
       "facilities": {
+        "Smelter": {
+          "4": {
+            "count": 5,
+            "slots": 100
+          },
+          "5": {
+            "count": 10,
+            "slots": 250
+          },
+          "6": {
+            "count": 5,
+            "slots": 150
+          }
+        },
         "Loom": {
           "4": {
             "count": 5,
@@ -10670,6 +10618,10 @@
           "5": {
             "count": 5,
             "slots": 125
+          },
+          "6": {
+            "count": 5,
+            "slots": 150
           }
         },
         "Tanning Tub": {
@@ -10680,6 +10632,10 @@
           "5": {
             "count": 5,
             "slots": 125
+          },
+          "6": {
+            "count": 5,
+            "slots": 150
           }
         },
         "Oven": {
@@ -10706,16 +10662,6 @@
             "slots": 2
           }
         },
-        "Smelter": {
-          "4": {
-            "count": 5,
-            "slots": 100
-          },
-          "5": {
-            "count": 10,
-            "slots": 250
-          }
-        },
         "Kiln": {
           "4": {
             "count": 5,
@@ -10724,6 +10670,10 @@
           "5": {
             "count": 5,
             "slots": 125
+          },
+          "6": {
+            "count": 5,
+            "slots": 150
           }
         },
         "Peach Orchard": {
@@ -10857,6 +10807,18 @@
           }
         },
         "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
@@ -11177,23 +11139,15 @@
           }
         },
         "Kiln": {
-          "3": {
-            "count": 3,
-            "slots": 45
-          },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 5,
+            "slots": 100
           }
         },
         "Smelter": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          },
           "4": {
-            "count": 3,
-            "slots": 60
+            "count": 5,
+            "slots": 100
           }
         },
         "Peach Orchard": {
@@ -11237,7 +11191,7 @@
       "name": "Wisteria",
       "regionId": 8,
       "regionName": "Ossura",
-      "tier": 5,
+      "tier": 6,
       "kind": "Township",
       "x": 5641,
       "y": 8834,
@@ -11290,8 +11244,8 @@
             "slots": 60
           },
           "5": {
-            "count": 3,
-            "slots": 75
+            "count": 4,
+            "slots": 100
           }
         },
         "Oven": {
@@ -11415,15 +11369,15 @@
           }
         },
         "Kiln": {
-          "2": {
+          "3": {
             "count": 1,
-            "slots": 10
+            "slots": 15
           }
         },
         "Loom": {
-          "2": {
+          "3": {
             "count": 1,
-            "slots": 10
+            "slots": 15
           }
         },
         "Oven": {
@@ -11518,16 +11472,16 @@
       "facilities": {
         "Tanning Tub": {
           "2": {
-            "count": 5,
-            "slots": 50
+            "count": 4,
+            "slots": 40
           },
           "3": {
             "count": 6,
             "slots": 90
           },
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 2,
+            "slots": 40
           }
         },
         "Kiln": {
@@ -12144,6 +12098,10 @@
           "2": {
             "count": 4,
             "slots": 40
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Kiln": {
@@ -12152,14 +12110,18 @@
             "slots": 40
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Loom": {
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Tanning Tub": {
@@ -12228,6 +12190,30 @@
             "slots": 10
           }
         },
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "648518347113010000",
+      "name": "Claimed area (N: 3994, E: 7922)",
+      "regionId": 9,
+      "regionName": "Serek",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 7922,
+      "y": 8806,
+      "facilities": {
         "Kiln": {
           "2": {
             "count": 1,
@@ -12314,12 +12300,20 @@
           "3": {
             "count": 1,
             "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Tanning Tub": {
           "3": {
             "count": 1,
             "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Animal Hutch": {
@@ -12354,6 +12348,10 @@
           "3": {
             "count": 1,
             "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         }
       }
@@ -12424,6 +12422,24 @@
           "2": {
             "count": 1,
             "slots": 10
+          }
+        },
+        "Kiln": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         }
       }
@@ -12752,6 +12768,10 @@
           "5": {
             "count": 1,
             "slots": 25
+          },
+          "6": {
+            "count": 1,
+            "slots": 30
           }
         },
         "Kiln": {
@@ -13298,26 +13318,50 @@
         },
         "Kiln": {
           "3": {
-            "count": 2,
-            "slots": 30
-          }
-        },
-        "Tanning Tub": {
-          "3": {
             "count": 3,
             "slots": 45
           }
         },
+        "Tanning Tub": {
+          "3": {
+            "count": 4,
+            "slots": 60
+          }
+        },
         "Smelter": {
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Oven": {
           "1": {
             "count": 1,
             "slots": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "648518347600418800",
+      "name": "Federation of Goblins",
+      "regionId": 9,
+      "regionName": "Serek",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 8841,
+      "y": 9572,
+      "facilities": {
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
           }
         }
       }
@@ -13358,6 +13402,12 @@
           "3": {
             "count": 6,
             "slots": 90
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         }
       }
@@ -13829,8 +13879,8 @@
       "name": "Jakylville",
       "regionId": 9,
       "regionName": "Serek",
-      "tier": 2,
-      "kind": "Starter",
+      "tier": 3,
+      "kind": "Homestead",
       "x": 9707,
       "y": 8867,
       "facilities": {
@@ -13940,6 +13990,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Oven": {
@@ -13952,6 +14006,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Cask": {
@@ -16592,6 +16650,12 @@
       "x": 9062,
       "y": 9200,
       "facilities": {
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
         "Loom": {
           "2": {
             "count": 1,
@@ -17373,6 +17437,24 @@
       }
     },
     {
+      "id": "864691129870603600",
+      "name": "Asura harbor",
+      "regionId": 12,
+      "regionName": "Dalen",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 3173,
+      "y": 7359,
+      "facilities": {
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        }
+      }
+    },
+    {
       "id": "864691129189664400",
       "name": "Aube Tranquille",
       "regionId": 12,
@@ -17454,20 +17536,6 @@
             "slots": 480
           }
         },
-        "Tanning Tub": {
-          "6": {
-            "count": 5,
-            "slots": 150
-          },
-          "7": {
-            "count": 5,
-            "slots": 175
-          },
-          "8": {
-            "count": 15,
-            "slots": 600
-          }
-        },
         "Cask": {
           "1": {
             "count": 8,
@@ -17480,20 +17548,22 @@
             "slots": 6
           }
         },
-        "Kiln": {
-          "7": {
-            "count": 5,
-            "slots": 175
-          },
+        "Tanning Tub": {
           "8": {
-            "count": 10,
-            "slots": 400
+            "count": 15,
+            "slots": 600
           }
         },
         "Apiary": {
           "1": {
             "count": 16,
             "slots": 16
+          }
+        },
+        "Kiln": {
+          "8": {
+            "count": 10,
+            "slots": 400
           }
         },
         "Loom": {
@@ -17696,6 +17766,12 @@
             "slots": 100
           }
         },
+        "Apiary": {
+          "1": {
+            "count": 2,
+            "slots": 2
+          }
+        },
         "Peach Orchard": {
           "3": {
             "count": 2,
@@ -17763,7 +17839,7 @@
       "name": "Beaver Bay",
       "regionId": 12,
       "regionName": "Dalen",
-      "tier": 5,
+      "tier": 6,
       "kind": "Township",
       "x": 3133,
       "y": 6493,
@@ -17824,6 +17900,10 @@
           "5": {
             "count": 4,
             "slots": 100
+          },
+          "6": {
+            "count": 3,
+            "slots": 90
           }
         },
         "Animal Hutch": {
@@ -18350,12 +18430,20 @@
           "3": {
             "count": 4,
             "slots": 60
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         },
         "Kiln": {
           "3": {
             "count": 4,
             "slots": 60
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         },
         "Smelter": {
@@ -18637,6 +18725,48 @@
       }
     },
     {
+      "id": "864691129842261800",
+      "name": "Claimed area (N: 6550, E: 4480)",
+      "regionId": 12,
+      "regionName": "Dalen",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 4480,
+      "y": 6250,
+      "facilities": {
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Kiln": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Smelter": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        }
+      }
+    },
+    {
       "id": "864691129809965700",
       "name": "Claimed area (N: 6677, E: 3890)",
       "regionId": 12,
@@ -18654,8 +18784,8 @@
         },
         "Tanning Tub": {
           "2": {
-            "count": 10,
-            "slots": 100
+            "count": 12,
+            "slots": 120
           }
         },
         "Loom": {
@@ -18805,6 +18935,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
         }
       }
     },
@@ -18828,12 +18964,20 @@
           "4": {
             "count": 1,
             "slots": 20
+          },
+          "5": {
+            "count": 2,
+            "slots": 50
           }
         },
         "Smelter": {
           "4": {
             "count": 2,
             "slots": 40
+          },
+          "5": {
+            "count": 1,
+            "slots": 25
           }
         },
         "Loom": {
@@ -19244,6 +19388,12 @@
             "slots": 10
           }
         },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
         "Animal Hutch": {
           "1": {
             "count": 2,
@@ -19351,6 +19501,12 @@
           }
         },
         "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Smelter": {
           "2": {
             "count": 1,
             "slots": 10
@@ -20213,6 +20369,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
         }
       }
     },
@@ -20460,6 +20622,18 @@
           "5": {
             "count": 4,
             "slots": 100
+          }
+        },
+        "Cask": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Peach Orchard": {
+          "3": {
+            "count": 1,
+            "slots": 1
           }
         },
         "Tanning Tub": {
@@ -20938,6 +21112,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Tanning Tub": {
@@ -21266,6 +21444,10 @@
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Smelter": {
@@ -21434,19 +21616,7 @@
             "slots": 6
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
         "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Kiln": {
           "2": {
             "count": 1,
             "slots": 10
@@ -21465,6 +21635,18 @@
           }
         },
         "Loom": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
+        "Kiln": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
+        "Tanning Tub": {
           "3": {
             "count": 1,
             "slots": 15
@@ -21544,6 +21726,10 @@
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Oven": {
@@ -21638,8 +21824,8 @@
             "slots": 25
           },
           "6": {
-            "count": 4,
-            "slots": 120
+            "count": 11,
+            "slots": 330
           }
         },
         "Animal Hutch": {
@@ -21958,6 +22144,12 @@
             "slots": 100
           }
         },
+        "Smelter": {
+          "4": {
+            "count": 5,
+            "slots": 100
+          }
+        },
         "Apiary": {
           "1": {
             "count": 1,
@@ -21982,35 +22174,13 @@
             "slots": 2
           }
         },
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
+        "Loom": {
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 5,
+            "slots": 100
           }
         },
         "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
-          "4": {
-            "count": 1,
-            "slots": 20
-          }
-        },
-        "Loom": {
           "4": {
             "count": 5,
             "slots": 100
@@ -22667,7 +22837,7 @@
       "name": "Neuanfang",
       "regionId": 12,
       "regionName": "Dalen",
-      "tier": 3,
+      "tier": 4,
       "kind": "Township",
       "x": 4095,
       "y": 6275,
@@ -22822,8 +22992,8 @@
             "slots": 30
           },
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 2,
+            "slots": 40
           }
         },
         "Tanning Tub": {
@@ -23109,7 +23279,7 @@
       "name": "Oceanberry",
       "regionId": 12,
       "regionName": "Dalen",
-      "tier": 3,
+      "tier": 4,
       "kind": "Homestead",
       "x": 2713,
       "y": 6459,
@@ -23205,7 +23375,7 @@
       "name": "Poketopia",
       "regionId": 12,
       "regionName": "Dalen",
-      "tier": 3,
+      "tier": 4,
       "kind": "Township",
       "x": 3785,
       "y": 6225,
@@ -23553,8 +23723,8 @@
       "name": "R12 NE",
       "regionId": 12,
       "regionName": "Dalen",
-      "tier": 2,
-      "kind": "Starter",
+      "tier": 3,
+      "kind": "Township",
       "x": 5031,
       "y": 5206,
       "facilities": {
@@ -23634,6 +23804,12 @@
           "4": {
             "count": 4,
             "slots": 80
+          }
+        },
+        "Animal Hutch": {
+          "1": {
+            "count": 2,
+            "slots": 4
           }
         },
         "Oven": {
@@ -23995,27 +24171,27 @@
       "y": 7287,
       "facilities": {
         "Kiln": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
           "3": {
             "count": 1,
             "slots": 15
           },
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 3,
+            "slots": 60
           }
         },
         "Smelter": {
           "2": {
-            "count": 2,
-            "slots": 20
+            "count": 1,
+            "slots": 10
           },
           "3": {
             "count": 3,
             "slots": 45
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Loom": {
@@ -24028,8 +24204,8 @@
             "slots": 45
           },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 3,
+            "slots": 60
           }
         },
         "Oven": {
@@ -24042,6 +24218,10 @@
           "3": {
             "count": 3,
             "slots": 45
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         }
       }
@@ -24064,8 +24244,8 @@
         },
         "Loom": {
           "6": {
-            "count": 30,
-            "slots": 900
+            "count": 31,
+            "slots": 930
           },
           "7": {
             "count": 5,
@@ -24207,6 +24387,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
         }
       }
     },
@@ -24222,8 +24408,8 @@
       "facilities": {
         "Kiln": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         },
         "Tanning Tub": {
@@ -24556,6 +24742,20 @@
       "x": 4279,
       "y": 6956,
       "facilities": {
+        "Smelter": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          },
+          "4": {
+            "count": 3,
+            "slots": 60
+          },
+          "5": {
+            "count": 1,
+            "slots": 25
+          }
+        },
         "Loom": {
           "2": {
             "count": 1,
@@ -24582,16 +24782,6 @@
           "4": {
             "count": 1,
             "slots": 20
-          }
-        },
-        "Smelter": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          },
-          "4": {
-            "count": 3,
-            "slots": 60
           }
         },
         "Kiln": {
@@ -24927,6 +25117,12 @@
             "count": 4,
             "slots": 80
           }
+        },
+        "Oven": {
+          "1": {
+            "count": 4,
+            "slots": 200
+          }
         }
       }
     },
@@ -25080,8 +25276,8 @@
             "slots": 20
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 2,
+            "slots": 30
           }
         },
         "Oven": {
@@ -25092,8 +25288,8 @@
         },
         "Loom": {
           "3": {
-            "count": 3,
-            "slots": 45
+            "count": 4,
+            "slots": 60
           }
         },
         "Kiln": {
@@ -25180,8 +25376,8 @@
         },
         "Peach Orchard": {
           "3": {
-            "count": 1,
-            "slots": 1
+            "count": 2,
+            "slots": 2
           }
         }
       }
@@ -25224,6 +25420,10 @@
           "3": {
             "count": 6,
             "slots": 90
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         },
         "Kiln": {
@@ -26228,6 +26428,10 @@
           "3": {
             "count": 4,
             "slots": 60
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Oven": {
@@ -26244,8 +26448,8 @@
         },
         "Cask": {
           "1": {
-            "count": 2,
-            "slots": 100
+            "count": 4,
+            "slots": 200
           }
         },
         "Peach Orchard": {
@@ -26394,6 +26598,16 @@
             "slots": 2
           }
         },
+        "Smelter": {
+          "3": {
+            "count": 2,
+            "slots": 30
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
+          }
+        },
         "Loom": {
           "3": {
             "count": 2,
@@ -26404,16 +26618,14 @@
             "slots": 40
           }
         },
-        "Smelter": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          }
-        },
         "Tanning Tub": {
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         },
         "Cask": {
@@ -26483,7 +26695,7 @@
       "name": "White Whale I",
       "regionId": 13,
       "regionName": "Hexalis",
-      "tier": 4,
+      "tier": 5,
       "kind": "Homestead",
       "x": 5352,
       "y": 5364,
@@ -26526,6 +26738,12 @@
           "4": {
             "count": 1,
             "slots": 20
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         }
       }
@@ -27833,6 +28051,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Cask": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
         }
       }
     },
@@ -27921,13 +28145,13 @@
           }
         },
         "Smelter": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
           "4": {
             "count": 1,
             "slots": 20
+          },
+          "5": {
+            "count": 1,
+            "slots": 25
           }
         },
         "Tanning Tub": {
@@ -28586,13 +28810,19 @@
       "x": 10011,
       "y": 6206,
       "facilities": {
-        "Loom": {
+        "Smelter": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 4,
+            "slots": 40
           }
         },
-        "Smelter": {
+        "Loom": {
+          "2": {
+            "count": 4,
+            "slots": 40
+          }
+        },
+        "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
@@ -28600,8 +28830,8 @@
         },
         "Kiln": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 4,
+            "slots": 40
           }
         }
       }
@@ -28636,8 +28866,8 @@
         },
         "Smelter": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         },
         "Oven": {
@@ -28847,6 +29077,12 @@
           }
         },
         "Kiln": {
+          "4": {
+            "count": 1,
+            "slots": 20
+          }
+        },
+        "Loom": {
           "4": {
             "count": 1,
             "slots": 20
@@ -29225,7 +29461,7 @@
       "name": "FreeFolk",
       "regionId": 14,
       "regionName": "Evara",
-      "tier": 3,
+      "tier": 5,
       "kind": "Township",
       "x": 9437,
       "y": 6316,
@@ -29238,6 +29474,10 @@
           "3": {
             "count": 3,
             "slots": 45
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         },
         "Tanning Tub": {
@@ -29248,6 +29488,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         },
         "Kiln": {
@@ -29258,6 +29502,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "5": {
+            "count": 4,
+            "slots": 100
           }
         },
         "Smelter": {
@@ -29268,6 +29516,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         },
         "Animal Hutch": {
@@ -29430,30 +29682,18 @@
             "slots": 10
           }
         },
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
         "Loom": {
           "2": {
             "count": 1,
             "slots": 10
           }
         },
-        "Kiln": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          }
-        }
-      }
-    },
-    {
-      "id": "1008806317234944500",
-      "name": "Greenleaf Hollow",
-      "regionId": 14,
-      "regionName": "Evara",
-      "tier": 5,
-      "kind": "Township",
-      "x": 9269,
-      "y": 6959,
-      "facilities": {
         "Kiln": {
           "2": {
             "count": 2,
@@ -29577,6 +29817,12 @@
           }
         },
         "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Loom": {
           "2": {
             "count": 1,
             "slots": 10
@@ -30004,8 +30250,8 @@
         },
         "Smelter": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         }
       }
@@ -30321,8 +30567,8 @@
       "name": "Lurolona Village",
       "regionId": 14,
       "regionName": "Evara",
-      "tier": 2,
-      "kind": "Starter",
+      "tier": 3,
+      "kind": "Township",
       "x": 9363,
       "y": 7050,
       "facilities": {
@@ -30646,8 +30892,8 @@
             "slots": 90
           },
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 7,
+            "slots": 140
           }
         },
         "Peach Orchard": {
@@ -30678,6 +30924,12 @@
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Apiary": {
+          "1": {
+            "count": 3,
+            "slots": 3
           }
         }
       }
@@ -30906,8 +31158,8 @@
             "slots": 280
           },
           "8": {
-            "count": 2,
-            "slots": 80
+            "count": 8,
+            "slots": 320
           }
         },
         "Oven": {
@@ -30932,8 +31184,8 @@
             "slots": 280
           },
           "8": {
-            "count": 3,
-            "slots": 120
+            "count": 8,
+            "slots": 320
           }
         },
         "Kiln": {
@@ -30946,8 +31198,8 @@
             "slots": 280
           },
           "8": {
-            "count": 2,
-            "slots": 80
+            "count": 8,
+            "slots": 320
           }
         },
         "Cask": {
@@ -30976,8 +31228,8 @@
             "slots": 280
           },
           "8": {
-            "count": 2,
-            "slots": 80
+            "count": 8,
+            "slots": 320
           }
         }
       }
@@ -30996,12 +31248,20 @@
           "3": {
             "count": 5,
             "slots": 75
+          },
+          "4": {
+            "count": 6,
+            "slots": 120
           }
         },
         "Smelter": {
           "3": {
             "count": 5,
             "slots": 75
+          },
+          "4": {
+            "count": 6,
+            "slots": 120
           }
         },
         "Oven": {
@@ -31016,14 +31276,18 @@
             "slots": 75
           },
           "4": {
-            "count": 4,
-            "slots": 80
+            "count": 6,
+            "slots": 120
           }
         },
         "Kiln": {
           "3": {
             "count": 5,
             "slots": 75
+          },
+          "4": {
+            "count": 6,
+            "slots": 120
           }
         },
         "Cask": {
@@ -31101,7 +31365,7 @@
       "name": "Mriya",
       "regionId": 14,
       "regionName": "Evara",
-      "tier": 5,
+      "tier": 6,
       "kind": "Township",
       "x": 8753,
       "y": 6128,
@@ -31405,6 +31669,24 @@
       }
     },
     {
+      "id": "1008806317708662100",
+      "name": "Nomads Rest",
+      "regionId": 14,
+      "regionName": "Evara",
+      "tier": 3,
+      "kind": "Township",
+      "x": 9726,
+      "y": 5426,
+      "facilities": {
+        "Kiln": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        }
+      }
+    },
+    {
       "id": "1008806317033858000",
       "name": "Northen Port",
       "regionId": 14,
@@ -31666,6 +31948,16 @@
       "x": 7867,
       "y": 6489,
       "facilities": {
+        "Tanning Tub": {
+          "4": {
+            "count": 5,
+            "slots": 100
+          },
+          "5": {
+            "count": 2,
+            "slots": 50
+          }
+        },
         "Loom": {
           "4": {
             "count": 5,
@@ -31674,12 +31966,6 @@
           "5": {
             "count": 1,
             "slots": 25
-          }
-        },
-        "Tanning Tub": {
-          "4": {
-            "count": 5,
-            "slots": 100
           }
         },
         "Smelter": {
@@ -31704,12 +31990,6 @@
       "x": 9366,
       "y": 6632,
       "facilities": {
-        "Smelter": {
-          "3": {
-            "count": 4,
-            "slots": 60
-          }
-        },
         "Loom": {
           "3": {
             "count": 2,
@@ -31718,6 +31998,12 @@
           "4": {
             "count": 3,
             "slots": 60
+          }
+        },
+        "Smelter": {
+          "4": {
+            "count": 4,
+            "slots": 80
           }
         },
         "Animal Hutch": {
@@ -31734,8 +32020,8 @@
         },
         "Kiln": {
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 5,
+            "slots": 100
           }
         }
       }
@@ -32483,6 +32769,12 @@
           }
         },
         "Kiln": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
+        "Tanning Tub": {
           "3": {
             "count": 1,
             "slots": 15
@@ -33696,6 +33988,12 @@
             "slots": 60
           }
         },
+        "Cask": {
+          "1": {
+            "count": 12,
+            "slots": 600
+          }
+        },
         "Tanning Tub": {
           "4": {
             "count": 3,
@@ -33764,8 +34062,8 @@
             "slots": 200
           },
           "5": {
-            "count": 5,
-            "slots": 125
+            "count": 10,
+            "slots": 250
           }
         },
         "Cask": {
@@ -33790,14 +34088,14 @@
             "slots": 200
           },
           "5": {
-            "count": 5,
-            "slots": 125
+            "count": 10,
+            "slots": 250
           }
         },
         "Oven": {
           "1": {
-            "count": 5,
-            "slots": 250
+            "count": 6,
+            "slots": 300
           }
         },
         "Smelter": {
@@ -33806,8 +34104,8 @@
             "slots": 200
           },
           "5": {
-            "count": 5,
-            "slots": 125
+            "count": 9,
+            "slots": 225
           }
         },
         "Apiary": {
@@ -34010,6 +34308,12 @@
       "x": 9040,
       "y": 5638,
       "facilities": {
+        "Animal Hutch": {
+          "1": {
+            "count": 3,
+            "slots": 6
+          }
+        },
         "Kiln": {
           "2": {
             "count": 1,
@@ -34048,6 +34352,12 @@
           "3": {
             "count": 1,
             "slots": 15
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         }
       }
@@ -34290,12 +34600,6 @@
       "x": 9086,
       "y": 5719,
       "facilities": {
-        "Loom": {
-          "3": {
-            "count": 4,
-            "slots": 60
-          }
-        },
         "Smelter": {
           "3": {
             "count": 4,
@@ -34320,10 +34624,16 @@
             "slots": 60
           }
         },
+        "Loom": {
+          "4": {
+            "count": 6,
+            "slots": 120
+          }
+        },
         "Kiln": {
-          "3": {
-            "count": 4,
-            "slots": 60
+          "4": {
+            "count": 6,
+            "slots": 120
           }
         }
       }
@@ -34382,8 +34692,8 @@
             "slots": 120
           },
           "5": {
-            "count": 2,
-            "slots": 50
+            "count": 6,
+            "slots": 150
           }
         },
         "Loom": {
@@ -34402,8 +34712,8 @@
         },
         "Oven": {
           "1": {
-            "count": 2,
-            "slots": 100
+            "count": 6,
+            "slots": 300
           }
         }
       }
@@ -35618,16 +35928,16 @@
             "slots": 60
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 4,
-            "slots": 40
-          }
-        },
         "Oven": {
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Tanning Tub": {
+          "3": {
+            "count": 4,
+            "slots": 60
           }
         },
         "Kiln": {
@@ -36234,8 +36544,8 @@
         },
         "Animal Hutch": {
           "1": {
-            "count": 6,
-            "slots": 12
+            "count": 9,
+            "slots": 18
           }
         },
         "Peach Orchard": {
@@ -36466,6 +36776,16 @@
       "x": 4381,
       "y": 3874,
       "facilities": {
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
         "Tanning Tub": {
           "2": {
             "count": 2,
@@ -36476,18 +36796,6 @@
           "1": {
             "count": 2,
             "slots": 100
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
-        "Kiln": {
-          "2": {
-            "count": 2,
-            "slots": 20
           }
         },
         "Smelter": {
@@ -37165,6 +37473,18 @@
             "count": 1,
             "slots": 50
           }
+        },
+        "Cask": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Peach Orchard": {
+          "3": {
+            "count": 1,
+            "slots": 1
+          }
         }
       }
     },
@@ -37232,12 +37552,6 @@
             "slots": 50
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        },
         "Loom": {
           "3": {
             "count": 1,
@@ -37245,6 +37559,12 @@
           }
         },
         "Smelter": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          }
+        },
+        "Tanning Tub": {
           "3": {
             "count": 1,
             "slots": 15
@@ -37761,13 +38081,9 @@
           }
         },
         "Kiln": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 3,
+            "slots": 45
           }
         },
         "Cask": {
@@ -37888,6 +38204,16 @@
       "x": 4092,
       "y": 4683,
       "facilities": {
+        "Tanning Tub": {
+          "3": {
+            "count": 4,
+            "slots": 60
+          },
+          "4": {
+            "count": 3,
+            "slots": 60
+          }
+        },
         "Animal Hutch": {
           "1": {
             "count": 2,
@@ -37900,24 +38226,14 @@
             "slots": 50
           }
         },
-        "Tanning Tub": {
-          "3": {
-            "count": 4,
-            "slots": 60
-          },
-          "4": {
-            "count": 2,
-            "slots": 40
-          }
-        },
         "Loom": {
           "3": {
             "count": 2,
             "slots": 30
           },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 4,
+            "slots": 80
           }
         },
         "Kiln": {
@@ -38396,6 +38712,10 @@
           "3": {
             "count": 1,
             "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Loom": {
@@ -38470,8 +38790,8 @@
             "slots": 75
           },
           "4": {
-            "count": 4,
-            "slots": 80
+            "count": 5,
+            "slots": 100
           }
         },
         "Oven": {
@@ -38809,6 +39129,12 @@
           }
         },
         "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
@@ -39650,8 +39976,8 @@
             "slots": 10
           },
           "3": {
-            "count": 1,
-            "slots": 15
+            "count": 2,
+            "slots": 30
           }
         },
         "Kiln": {
@@ -40191,10 +40517,6 @@
           }
         },
         "Smelter": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
           "4": {
             "count": 3,
             "slots": 60
@@ -40312,33 +40634,23 @@
             "slots": 50
           }
         },
-        "Tanning Tub": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
-          "4": {
-            "count": 5,
-            "slots": 100
-          },
-          "5": {
-            "count": 1,
-            "slots": 25
-          }
-        },
         "Kiln": {
           "4": {
             "count": 5,
             "slots": 100
           },
           "5": {
-            "count": 4,
-            "slots": 100
+            "count": 5,
+            "slots": 125
           }
         },
         "Smelter": {
           "4": {
             "count": 5,
+            "slots": 100
+          },
+          "5": {
+            "count": 4,
             "slots": 100
           }
         },
@@ -40366,6 +40678,16 @@
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Tanning Tub": {
+          "4": {
+            "count": 5,
+            "slots": 100
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         },
         "Peach Orchard": {
@@ -41156,6 +41478,12 @@
             "slots": 10
           }
         },
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
         "Oven": {
           "1": {
             "count": 1,
@@ -41194,6 +41522,12 @@
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Peach Orchard": {
+          "3": {
+            "count": 1,
+            "slots": 1
           }
         },
         "Loom": {
@@ -41262,6 +41596,48 @@
           "1": {
             "count": 1,
             "slots": 50
+          }
+        }
+      }
+    },
+    {
+      "id": "1297036693643556000",
+      "name": "Booty Blast",
+      "regionId": 18,
+      "regionName": "Keldan",
+      "tier": 3,
+      "kind": "Homestead",
+      "x": 6709,
+      "y": 3752,
+      "facilities": {
+        "Loom": {
+          "3": {
+            "count": 3,
+            "slots": 45
+          }
+        },
+        "Kiln": {
+          "3": {
+            "count": 2,
+            "slots": 30
+          }
+        },
+        "Smelter": {
+          "3": {
+            "count": 3,
+            "slots": 45
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
           }
         }
       }
@@ -41420,16 +41796,16 @@
       "facilities": {
         "Tanning Tub": {
           "3": {
-            "count": 2,
-            "slots": 30
+            "count": 1,
+            "slots": 15
           },
           "4": {
             "count": 2,
             "slots": 40
           },
           "5": {
-            "count": 1,
-            "slots": 25
+            "count": 2,
+            "slots": 50
           }
         },
         "Oven": {
@@ -41440,12 +41816,16 @@
         },
         "Smelter": {
           "3": {
-            "count": 3,
-            "slots": 45
+            "count": 2,
+            "slots": 30
           },
           "4": {
             "count": 2,
             "slots": 40
+          },
+          "5": {
+            "count": 2,
+            "slots": 50
           }
         },
         "Cask": {
@@ -41468,6 +41848,16 @@
             "slots": 25
           }
         },
+        "Loom": {
+          "4": {
+            "count": 2,
+            "slots": 40
+          },
+          "5": {
+            "count": 3,
+            "slots": 75
+          }
+        },
         "Peach Orchard": {
           "3": {
             "count": 1,
@@ -41478,16 +41868,6 @@
           "1": {
             "count": 3,
             "slots": 6
-          }
-        },
-        "Loom": {
-          "4": {
-            "count": 2,
-            "slots": 40
-          },
-          "5": {
-            "count": 2,
-            "slots": 50
           }
         }
       }
@@ -41793,48 +42173,6 @@
       }
     },
     {
-      "id": "1297036693643556000",
-      "name": "Claimed area (N: 9048, E: 6709)",
-      "regionId": 18,
-      "regionName": "Keldan",
-      "tier": 3,
-      "kind": "Homestead",
-      "x": 6709,
-      "y": 3752,
-      "facilities": {
-        "Loom": {
-          "3": {
-            "count": 3,
-            "slots": 45
-          }
-        },
-        "Kiln": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          }
-        },
-        "Smelter": {
-          "3": {
-            "count": 3,
-            "slots": 45
-          }
-        },
-        "Oven": {
-          "1": {
-            "count": 1,
-            "slots": 50
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        }
-      }
-    },
-    {
       "id": "1297036693733721000",
       "name": "Claimed area (N: 9233, E: 5965)",
       "regionId": 18,
@@ -41863,24 +42201,6 @@
           }
         },
         "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          }
-        }
-      }
-    },
-    {
-      "id": "1297036693765906700",
-      "name": "Claimed area (N: 9268, E: 7035)",
-      "regionId": 18,
-      "regionName": "Keldan",
-      "tier": 2,
-      "kind": "Starter",
-      "x": 7035,
-      "y": 3531,
-      "facilities": {
-        "Loom": {
           "2": {
             "count": 1,
             "slots": 10
@@ -42462,6 +42782,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Tanning Tub": {
@@ -42865,10 +43189,6 @@
       "y": 3896,
       "facilities": {
         "Smelter": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          },
           "4": {
             "count": 2,
             "slots": 40
@@ -42878,8 +43198,8 @@
             "slots": 25
           },
           "6": {
-            "count": 1,
-            "slots": 30
+            "count": 3,
+            "slots": 90
           }
         },
         "Kiln": {
@@ -42898,6 +43218,12 @@
           "6": {
             "count": 1,
             "slots": 30
+          }
+        },
+        "Animal Hutch": {
+          "1": {
+            "count": 4,
+            "slots": 8
           }
         },
         "Oven": {
@@ -42941,12 +43267,6 @@
         "Apiary": {
           "1": {
             "count": 4,
-            "slots": 4
-          }
-        },
-        "Animal Hutch": {
-          "1": {
-            "count": 2,
             "slots": 4
           }
         },
@@ -43036,6 +43356,10 @@
           "6": {
             "count": 8,
             "slots": 240
+          },
+          "7": {
+            "count": 1,
+            "slots": 35
           }
         },
         "Peach Orchard": {
@@ -43363,6 +43687,12 @@
             "count": 1,
             "slots": 10
           }
+        },
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
         }
       }
     },
@@ -43532,6 +43862,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
           }
         },
         "Tanning Tub": {
@@ -43584,20 +43918,6 @@
             "slots": 40
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 1,
-            "slots": 10
-          },
-          "3": {
-            "count": 2,
-            "slots": 30
-          },
-          "4": {
-            "count": 1,
-            "slots": 20
-          }
-        },
         "Smelter": {
           "3": {
             "count": 2,
@@ -43634,6 +43954,12 @@
           "4": {
             "count": 2,
             "slots": 40
+          }
+        },
+        "Tanning Tub": {
+          "4": {
+            "count": 4,
+            "slots": 80
           }
         }
       }
@@ -43990,7 +44316,7 @@
     },
     {
       "id": "1297036693316225000",
-      "name": "Leech Bog",
+      "name": "Leech Dell",
       "regionId": 18,
       "regionName": "Keldan",
       "tier": 2,
@@ -44526,6 +44852,12 @@
       "x": 6236,
       "y": 3235,
       "facilities": {
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
         "Smelter": {
           "3": {
             "count": 2,
@@ -44679,24 +45011,6 @@
       }
     },
     {
-      "id": "1297036693865978600",
-      "name": "Moon Bay",
-      "regionId": 18,
-      "regionName": "Keldan",
-      "tier": 3,
-      "kind": "Township",
-      "x": 5695,
-      "y": 4645,
-      "facilities": {
-        "Cask": {
-          "1": {
-            "count": 1,
-            "slots": 50
-          }
-        }
-      }
-    },
-    {
       "id": "1297036693244341800",
       "name": "Mournfrost",
       "regionId": 18,
@@ -44800,6 +45114,10 @@
           "4": {
             "count": 5,
             "slots": 100
+          },
+          "5": {
+            "count": 5,
+            "slots": 125
           }
         }
       }
@@ -44838,12 +45156,20 @@
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 3,
+            "slots": 45
           }
         },
         "Tanning Tub": {
           "2": {
             "count": 3,
             "slots": 30
+          },
+          "3": {
+            "count": 3,
+            "slots": 45
           }
         },
         "Oven": {
@@ -45217,7 +45543,7 @@
       "name": "Oriental Purple",
       "regionId": 18,
       "regionName": "Keldan",
-      "tier": 3,
+      "tier": 4,
       "kind": "Homestead",
       "x": 6286,
       "y": 4174,
@@ -45348,6 +45674,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Oven": {
@@ -45388,6 +45718,10 @@
           "3": {
             "count": 2,
             "slots": 30
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         },
         "Peach Orchard": {
@@ -45681,42 +46015,6 @@
         "Cask": {
           "1": {
             "count": 1,
-            "slots": 50
-          }
-        }
-      }
-    },
-    {
-      "id": "1297036693280127500",
-      "name": "Pumpkinheim",
-      "regionId": 18,
-      "regionName": "Keldan",
-      "tier": 3,
-      "kind": "Township",
-      "x": 5755,
-      "y": 4560,
-      "facilities": {
-        "Smelter": {
-          "2": {
-            "count": 5,
-            "slots": 50
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 5,
-            "slots": 50
-          }
-        },
-        "Kiln": {
-          "2": {
-            "count": 5,
-            "slots": 50
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 5,
             "slots": 50
           }
         }
@@ -46097,12 +46395,48 @@
       }
     },
     {
-      "id": "1297036693889612000",
-      "name": "Shanty City",
+      "id": "1297036694131962000",
+      "name": "Shadehollow",
       "regionId": 18,
       "regionName": "Keldan",
       "tier": 2,
       "kind": "Starter",
+      "x": 6841,
+      "y": 3639,
+      "facilities": {
+        "Smelter": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Kiln": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 2,
+            "slots": 20
+          }
+        }
+      }
+    },
+    {
+      "id": "1297036693889612000",
+      "name": "Shanty City",
+      "regionId": 18,
+      "regionName": "Keldan",
+      "tier": 3,
+      "kind": "Township",
       "x": 6111,
       "y": 4558,
       "facilities": {
@@ -46622,7 +46956,7 @@
     },
     {
       "id": "1297036693506037000",
-      "name": "Tambayan",
+      "name": "TAMBAYAN",
       "regionId": 18,
       "regionName": "Keldan",
       "tier": 3,
@@ -46631,9 +46965,9 @@
       "y": 3779,
       "facilities": {
         "Smelter": {
-          "2": {
+          "3": {
             "count": 1,
-            "slots": 10
+            "slots": 15
           }
         },
         "Loom": {
@@ -46666,22 +47000,10 @@
       "x": 6779,
       "y": 4089,
       "facilities": {
-        "Kiln": {
-          "2": {
-            "count": 4,
-            "slots": 40
-          }
-        },
         "Loom": {
           "2": {
             "count": 2,
             "slots": 20
-          }
-        },
-        "Smelter": {
-          "2": {
-            "count": 1,
-            "slots": 10
           }
         },
         "Animal Hutch": {
@@ -46820,22 +47142,30 @@
       "x": 7577,
       "y": 3300,
       "facilities": {
+        "Kiln": {
+          "3": {
+            "count": 1,
+            "slots": 15
+          },
+          "4": {
+            "count": 2,
+            "slots": 40
+          }
+        },
         "Oven": {
           "1": {
             "count": 1,
             "slots": 50
           }
         },
-        "Kiln": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          }
-        },
         "Loom": {
           "3": {
             "count": 1,
             "slots": 15
+          },
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         }
       }
@@ -46962,8 +47292,8 @@
             "slots": 30
           },
           "3": {
-            "count": 2,
-            "slots": 30
+            "count": 3,
+            "slots": 45
           }
         },
         "Smelter": {
@@ -47092,6 +47422,42 @@
           "1": {
             "count": 4,
             "slots": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "1297036694124673300",
+      "name": "untata teikou JP",
+      "regionId": 18,
+      "regionName": "Keldan",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 6682,
+      "y": 4398,
+      "facilities": {
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
           }
         }
       }
@@ -47476,24 +47842,40 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Loom": {
           "2": {
             "count": 2,
             "slots": 20
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Kiln": {
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Oven": {
@@ -48380,32 +48762,8 @@
             "slots": 40
           },
           "5": {
-            "count": 2,
-            "slots": 50
-          }
-        },
-        "Smelter": {
-          "4": {
-            "count": 3,
-            "slots": 60
-          },
-          "5": {
             "count": 4,
             "slots": 100
-          }
-        },
-        "Loom": {
-          "3": {
-            "count": 3,
-            "slots": 45
-          },
-          "4": {
-            "count": 3,
-            "slots": 60
-          },
-          "5": {
-            "count": 2,
-            "slots": 50
           }
         },
         "Oven": {
@@ -48415,13 +48773,25 @@
           }
         },
         "Tanning Tub": {
-          "3": {
-            "count": 2,
-            "slots": 30
-          },
           "4": {
             "count": 2,
             "slots": 40
+          },
+          "5": {
+            "count": 3,
+            "slots": 75
+          }
+        },
+        "Animal Hutch": {
+          "1": {
+            "count": 4,
+            "slots": 8
+          }
+        },
+        "Loom": {
+          "4": {
+            "count": 3,
+            "slots": 60
           },
           "5": {
             "count": 2,
@@ -48446,10 +48816,10 @@
             "slots": 1
           }
         },
-        "Animal Hutch": {
-          "1": {
-            "count": 2,
-            "slots": 4
+        "Smelter": {
+          "5": {
+            "count": 6,
+            "slots": 150
           }
         }
       }
@@ -48562,6 +48932,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Kiln": {
@@ -48578,6 +48952,10 @@
           "2": {
             "count": 1,
             "slots": 10
+          },
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         },
         "Loom": {
@@ -48587,6 +48965,12 @@
           }
         },
         "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
+          }
+        },
+        "Cask": {
           "1": {
             "count": 1,
             "slots": 50
@@ -48637,6 +49021,42 @@
       }
     },
     {
+      "id": "1369094288252326700",
+      "name": "Cest pas deux trois mecs",
+      "regionId": 19,
+      "regionName": "Veska",
+      "tier": 2,
+      "kind": "Starter",
+      "x": 9082,
+      "y": 4847,
+      "facilities": {
+        "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Tanning Tub": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Smelter": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        }
+      }
+    },
+    {
       "id": "1369094287951147300",
       "name": "Ciudad Friturita",
       "regionId": 19,
@@ -48656,6 +49076,12 @@
           "3": {
             "count": 1,
             "slots": 15
+          }
+        },
+        "Cask": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         },
         "Smelter": {
@@ -49376,12 +49802,6 @@
             "slots": 120
           }
         },
-        "Tanning Tub": {
-          "2": {
-            "count": 5,
-            "slots": 50
-          }
-        },
         "Smelter": {
           "3": {
             "count": 6,
@@ -49410,6 +49830,12 @@
           "3": {
             "count": 6,
             "slots": 90
+          }
+        },
+        "Tanning Tub": {
+          "3": {
+            "count": 5,
+            "slots": 75
           }
         }
       }
@@ -49596,36 +50022,8 @@
             "slots": 40
           },
           "5": {
-            "count": 1,
-            "slots": 25
-          }
-        },
-        "Tanning Tub": {
-          "3": {
-            "count": 3,
-            "slots": 45
-          },
-          "4": {
-            "count": 2,
-            "slots": 40
-          },
-          "5": {
-            "count": 1,
-            "slots": 25
-          }
-        },
-        "Kiln": {
-          "3": {
-            "count": 1,
-            "slots": 15
-          },
-          "4": {
-            "count": 1,
-            "slots": 20
-          },
-          "5": {
-            "count": 4,
-            "slots": 100
+            "count": 6,
+            "slots": 150
           }
         },
         "Smelter": {
@@ -49638,8 +50036,8 @@
             "slots": 40
           },
           "5": {
-            "count": 1,
-            "slots": 25
+            "count": 6,
+            "slots": 150
           }
         },
         "Oven": {
@@ -49648,10 +50046,22 @@
             "slots": 100
           }
         },
+        "Kiln": {
+          "5": {
+            "count": 6,
+            "slots": 150
+          }
+        },
         "Cask": {
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Tanning Tub": {
+          "5": {
+            "count": 6,
+            "slots": 150
           }
         },
         "Peach Orchard": {
@@ -49806,6 +50216,12 @@
             "slots": 50
           }
         },
+        "Cask": {
+          "1": {
+            "count": 2,
+            "slots": 100
+          }
+        },
         "Oven": {
           "1": {
             "count": 6,
@@ -49870,6 +50286,12 @@
           "2": {
             "count": 4,
             "slots": 40
+          }
+        },
+        "Oven": {
+          "1": {
+            "count": 1,
+            "slots": 50
           }
         }
       }
@@ -49996,6 +50418,24 @@
           "4": {
             "count": 4,
             "slots": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "1369094288255959300",
+      "name": "FireWork",
+      "regionId": 19,
+      "regionName": "Veska",
+      "tier": 3,
+      "kind": "Township",
+      "x": 8994,
+      "y": 3740,
+      "facilities": {
+        "Loom": {
+          "3": {
+            "count": 1,
+            "slots": 15
           }
         }
       }
@@ -50156,8 +50596,8 @@
       "facilities": {
         "Loom": {
           "2": {
-            "count": 2,
-            "slots": 20
+            "count": 3,
+            "slots": 30
           }
         },
         "Kiln": {
@@ -50226,8 +50666,8 @@
             "slots": 60
           },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 4,
+            "slots": 80
           }
         },
         "Oven": {
@@ -50242,8 +50682,8 @@
             "slots": 60
           },
           "4": {
-            "count": 3,
-            "slots": 60
+            "count": 4,
+            "slots": 80
           }
         },
         "Kiln": {
@@ -50262,8 +50702,8 @@
             "slots": 60
           },
           "4": {
-            "count": 3,
-            "slots": 60
+            "count": 4,
+            "slots": 80
           }
         },
         "Peach Orchard": {
@@ -50394,6 +50834,10 @@
           "4": {
             "count": 1,
             "slots": 20
+          },
+          "5": {
+            "count": 1,
+            "slots": 25
           }
         },
         "Kiln": {
@@ -50408,6 +50852,10 @@
           "4": {
             "count": 1,
             "slots": 20
+          },
+          "5": {
+            "count": 1,
+            "slots": 25
           }
         },
         "Oven": {
@@ -50552,8 +51000,8 @@
         },
         "Oven": {
           "1": {
-            "count": 2,
-            "slots": 100
+            "count": 8,
+            "slots": 400
           }
         },
         "Animal Hutch": {
@@ -51156,6 +51604,42 @@
           "2": {
             "count": 1,
             "slots": 10
+          }
+        }
+      }
+    },
+    {
+      "id": "1369094287491547100",
+      "name": "NO NAME",
+      "regionId": 19,
+      "regionName": "Veska",
+      "tier": 4,
+      "kind": "Township",
+      "x": 9057,
+      "y": 2943,
+      "facilities": {
+        "Kiln": {
+          "4": {
+            "count": 1,
+            "slots": 20
+          }
+        },
+        "Smelter": {
+          "4": {
+            "count": 1,
+            "slots": 20
+          }
+        },
+        "Loom": {
+          "4": {
+            "count": 1,
+            "slots": 20
+          }
+        },
+        "Tanning Tub": {
+          "4": {
+            "count": 1,
+            "slots": 20
           }
         }
       }
@@ -51909,7 +52393,7 @@
       "name": "RU Prostokvashino",
       "regionId": 19,
       "regionName": "Veska",
-      "tier": 3,
+      "tier": 4,
       "kind": "Homestead",
       "x": 9474,
       "y": 4467,
@@ -52190,12 +52674,12 @@
         },
         "Tanning Tub": {
           "3": {
-            "count": 2,
-            "slots": 30
+            "count": 1,
+            "slots": 15
           },
           "4": {
-            "count": 2,
-            "slots": 40
+            "count": 3,
+            "slots": 60
           }
         },
         "Smelter": {
@@ -52246,8 +52730,8 @@
         },
         "Kiln": {
           "2": {
-            "count": 1,
-            "slots": 10
+            "count": 2,
+            "slots": 20
           }
         },
         "Oven": {
@@ -52266,6 +52750,12 @@
           "2": {
             "count": 1,
             "slots": 10
+          }
+        },
+        "Animal Hutch": {
+          "1": {
+            "count": 1,
+            "slots": 2
           }
         }
       }
@@ -52352,32 +52842,14 @@
             "slots": 20
           }
         },
-        "Kiln": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
-          "3": {
-            "count": 3,
-            "slots": 45
-          },
-          "4": {
-            "count": 1,
-            "slots": 20
-          }
-        },
         "Tanning Tub": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          },
           "3": {
             "count": 3,
             "slots": 45
           },
           "4": {
-            "count": 1,
-            "slots": 20
+            "count": 3,
+            "slots": 60
           }
         },
         "Animal Hutch": {
@@ -52396,6 +52868,16 @@
           "1": {
             "count": 1,
             "slots": 50
+          }
+        },
+        "Kiln": {
+          "3": {
+            "count": 3,
+            "slots": 45
+          },
+          "4": {
+            "count": 3,
+            "slots": 60
           }
         },
         "Peach Orchard": {
@@ -52944,16 +53426,16 @@
         },
         "Loom": {
           "3": {
-            "count": 4,
-            "slots": 60
+            "count": 1,
+            "slots": 15
           },
           "4": {
             "count": 9,
             "slots": 180
           },
           "5": {
-            "count": 1,
-            "slots": 25
+            "count": 4,
+            "slots": 100
           }
         },
         "Animal Hutch": {
@@ -52971,42 +53453,6 @@
       }
     },
     {
-      "id": "1369094287433194500",
-      "name": "Windsor",
-      "regionId": 19,
-      "regionName": "Veska",
-      "tier": 2,
-      "kind": "Starter",
-      "x": 8970,
-      "y": 4232,
-      "facilities": {
-        "Kiln": {
-          "2": {
-            "count": 3,
-            "slots": 30
-          }
-        },
-        "Tanning Tub": {
-          "2": {
-            "count": 3,
-            "slots": 30
-          }
-        },
-        "Loom": {
-          "2": {
-            "count": 3,
-            "slots": 30
-          }
-        },
-        "Smelter": {
-          "2": {
-            "count": 2,
-            "slots": 20
-          }
-        }
-      }
-    },
-    {
       "id": "1369094288145899500",
       "name": "Winx Club",
       "regionId": 19,
@@ -53017,6 +53463,18 @@
       "y": 3847,
       "facilities": {
         "Kiln": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Loom": {
+          "2": {
+            "count": 1,
+            "slots": 10
+          }
+        },
+        "Tanning Tub": {
           "2": {
             "count": 1,
             "slots": 10
